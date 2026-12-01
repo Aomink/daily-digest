@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIエージェント Daily Digest 2026-12-01</title>
+<style>
+body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.7;margin:0 auto;padding:16px;max-width:640px;color:#222;background:#fff}
+h1{font-size:1.4rem}h2{font-size:1.1rem;margin:0 0 .5em}
+article,.note{border:1px solid #ddd;border-radius:8px;padding:12px 14px;margin:16px 0}
+h3{font-size:.95rem;margin:.8em 0 .1em;color:#555}p{margin:.2em 0}
+a{color:#0b5fff;word-break:break-all}.tag{font-size:.8rem;color:#b00}
+@media(prefers-color-scheme:dark){body{background:#111;color:#eee}article,.note{border-color:#444}h3{color:#aaa}a{color:#7aa7ff}.tag{color:#ff8a8a}}
+</style>
+</head>
+<body>
+<p><a href="index.html">← 一覧へ</a></p>
+<h1>AIエージェント Daily Digest<br>2026-12-01</h1>
+<p>対象: 2026-11-30〜12-01(JST朝9時時点)の約24時間。公式ページに記載された日付(11/30)で確認できたものだけを掲載します。日付は時刻・タイムゾーンまでは確認できていないため、24時間の境界付近は「未確認」です。確認できない領域は「未確認」と明記しています。</p>
+
+<article>
+<h2>1. Claude Opus 4.8 の fast mode が削除された</h2>
+<h3>何が起きたか</h3>
+<p>11/30付で、<code>claude-opus-4-8</code> に <code>speed: "fast"</code> を付けたリクエストがエラーになった。Opus 4.8 を使い続けるなら <code>speed</code> を外す。fast mode が必要なら Claude Opus 5.5 へ移行する。Managed Agents で Opus 4.8 の fast を指定しているエージェントも更新が必要で、<code>speed</code> なしの model オブジェクトを送ると新しいエージェントバージョンができる。fast からのフォールバック先が Opus 4.8 の場合は設定の確認が案内されている。</p>
+<h3>なぜ役立つか</h3>
+<p>10/31ダイジェストで予告した期限が実際に来た。fast 指定が残っているエージェントやCIは今すぐ失敗するので、設定を点検して修正できる。</p>
+<h3>出典</h3>
+<p><a href="https://platform.claude.com/docs/en/release-notes/overview">Claude Platform release notes(公式)</a></p>
+</article>
+
+<article>
+<h2>2. Claude Sonnet 4.5 が API で廃止</h2>
+<h3>何が起きたか</h3>
+<p>11/30付で、<code>claude-sonnet-4-5-20250929</code> と <code>claude-sonnet-4-5</code> へのリクエストがエラーを返すようになった。推奨移行先は Claude Sonnet 5.5。</p>
+<h3>なぜ役立つか</h3>
+<p>古いモデルIDをハードコードしたエージェントや自動処理は動かなくなる。モデル指定を洗い出して差し替える判断材料になる。</p>
+<h3>出典</h3>
+<p><a href="https://platform.claude.com/docs/en/release-notes/overview">Claude Platform release notes(公式)</a></p>
+</article>
+
+<article>
+<h2>3. Claude Code 2.1.333 がリリース</h2>
+<h3>何が起きたか</h3>
+<p>11/30付。主な変更は、<code>/code-review</code> がデフォルトブランチのルート REVIEW.md に従うようになったこと、ワークフロー内で実行中のエージェントを1つだけ止められるようになったこと、SDKセッションでホストが消えた後にバックグラウンドコマンド等を終了する動作への変更(<code>CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0</code> で従来動作)。<code>--allowedTools</code> / <code>--tools</code> は複数値でのリスト指定が一部拒否されるようになり、1つの値にまとめる必要がある。コンパクション後はアップロードファイル等を再添付しない変更もある。</p>
+<h3>なぜ役立つか</h3>
+<p>REVIEW.md でレビュー方針をリポジトリに置ける。一方、<code>--allowedTools</code> の書き方を複数引数にしているスクリプトは動かなくなる可能性があるので確認したい。</p>
+<h3>出典</h3>
+<p><a href="https://code.claude.com/docs/en/changelog">Claude Code changelog(公式)</a></p>
+</article>
+
+<article>
+<h2>4. Enterprise Analytics / Compliance API に「projects」対応(ベータ)</h2>
+<h3>何が起きたか</h3>
+<p>11/30付。Claude Enterprise の新しい projects 機能(ベータ)について、日次利用状況を取得する <code>GET /v1/organizations/analytics/projects</code> が追加された。Compliance API も projects に対応し、リモートセッション一覧に <code>project_ids[]</code> フィルタが加わった。</p>
+<h3>なぜ役立つか</h3>
+<p>組織でClaudeを運用する管理者が、プロジェクト単位の利用状況の集計や監査を行いやすくなる。ベータ段階のため仕様変更の可能性がある。</p>
+<h3>出典</h3>
+<p><a href="https://platform.claude.com/docs/en/release-notes/overview">Claude Platform release notes(公式)</a></p>
+</article>
+
+<div class="note">
+<h2>該当なし / 未確認の領域</h2>
+<p><strong>OpenAI:</strong> openai.com がこの環境のネットワーク許可外で接続できず、24時間以内の発表は<strong>未確認</strong>です(該当なしではありません)。</p>
+<p><strong>Google:</strong> blog.google が同様に接続できず<strong>未確認</strong>です。</p>
+<p><strong>MCP公式ブログ:</strong> 最新記事は11/24付(<a href="https://blog.modelcontextprotocol.io/">出典</a>)で、24時間以内の新規投稿は<strong>該当なし</strong>。各SDKのGitHubリリースは<strong>未確認</strong>です。</p>
+<p><strong>Anthropicニュース:</strong> 確認できた最新タイトルは11/20付。12/1の見出しはありましたが題名が読み取れず<strong>未確認</strong>です(<a href="https://www.anthropic.com/news">出典</a>)。</p>
+<p><strong>Agent SDK / OpenAI Agents SDK:</strong> GitHubリリース情報は取得しておらず<strong>未確認</strong>です。</p>
+</div>
+
+<p style="font-size:.8rem;color:#777">本ページは各出典の要約であり、投資・購入の助言ではありません。</p>
+</body>
+</html>
