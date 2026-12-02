@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIエージェント Daily Digest 2026-12-02</title>
+<style>
+body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.7;margin:0 auto;padding:16px;max-width:640px;color:#222;background:#fff}
+h1{font-size:1.4rem}h2{font-size:1.1rem;margin:0 0 .5em}
+article,.note{border:1px solid #ddd;border-radius:8px;padding:12px 14px;margin:16px 0}
+h3{font-size:.95rem;margin:.8em 0 .1em;color:#555}p{margin:.2em 0}
+a{color:#0b5fff;word-break:break-all}.tag{font-size:.8rem;color:#b00}
+@media(prefers-color-scheme:dark){body{background:#111;color:#eee}article,.note{border-color:#444}h3{color:#aaa}a{color:#7aa7ff}.tag{color:#ff8a8a}}
+</style>
+</head>
+<body>
+<p><a href="index.html">← 一覧へ</a></p>
+<h1>AIエージェント Daily Digest<br>2026-12-02</h1>
+<p>対象: 2026-12-01〜02(JST朝9時時点)の約24時間。公式ページで日付を確認できたものだけを掲載し、確認できないものは「未確認」と明記しています。該当は少なめです。なお公式ページの日付のタイムゾーンは明記されておらず、前後する可能性があります。</p>
+
+<article>
+<h2>1. Claude Managed Agents が Amazon Bedrock でベータ提供開始</h2>
+<h3>何が起きたか</h3>
+<p>12/1付で、Claude Managed Agents が Amazon Bedrock 上でベータとして使えるようになった。運用・課金・アクセス管理はAWS側が担う、とリリースノートに記載されている。</p>
+<h3>なぜ役立つか</h3>
+<p>AWSを主基盤にしている組織は、既存の請求・権限管理の枠内でマネージドなエージェント実行環境を試せる。詳細な機能差や提供リージョンはこのページでは未確認。</p>
+<h3>出典</h3>
+<p><a href="https://platform.claude.com/docs/en/release-notes/overview">Claude Platform release notes(公式)</a></p>
+</article>
+
+<article>
+<h2>2. Claude Code 2.1.334 のリリース</h2>
+<h3>何が起きたか</h3>
+<p>12/1リリース。<code>/model</code> の一覧が25件超のとき検索ボックスが出る。<code>/config</code> に自動コンパクト(auto-compact)のウィンドウ設定行が追加され、既定値は1Mコンテキストの多くのモデルで約400Kになった。クラウド管理者はリンクできるGitHub組織を制限するGit providers設定を使える。VS Code拡張はMermaid図の表示や「Review Session Changes」コマンドなどが加わった。</p>
+<h3>なぜ役立つか</h3>
+<p>長いセッションでのコンパクトのタイミングを自分で調整でき、組織配布ではGitHub連携先の統制がしやすくなる。既定値が変わるので、長時間エージェントの挙動が以前と違って見えたら設定を確認するとよい。</p>
+<h3>出典</h3>
+<p><a href="https://code.claude.com/docs/en/changelog">Claude Code changelog(公式)</a></p>
+</article>
+
+<div class="note">
+<h2>該当なし / 未確認の領域</h2>
+<p><strong>OpenAI:</strong> openai.com にこの環境から接続できず(ネットワーク許可外)、24時間以内の発表は<strong>未確認</strong>です(該当なしではありません)。検索でも日付を確認できる直近の記事は得られませんでした。</p>
+<p><strong>Google:</strong> developers.googleblog.com に接続できず<strong>未確認</strong>です。検索結果にも直近24時間と確認できる記事はありませんでした。</p>
+<p><strong>MCP:</strong> 公式ブログの最新は2026-11-24付で、24時間以内の新規投稿は<strong>該当なし</strong>。各SDKのGitHubリリースは、このセッションでアクセスが許可されておらず<strong>未確認</strong>です。</p>
+<p><strong>Anthropicニュース:</strong> 一覧の最新の日付付き投稿は11/20付で、24時間以内の投稿は<strong>該当なし</strong>(一覧に12/2の日付表示だけがあり、タイトル不明のため<strong>未確認</strong>)。</p>
+<p><strong>Agent SDK / OpenAI Agents SDK / Google ADK:</strong> GitHubのリリース情報に接続できず<strong>未確認</strong>です。</p>
+<p><strong>補足(対象期間の外):</strong> Claude Code 2.1.333(11/30)で <code>/code-review</code> が REVIEW.md に対応、2.1.332(11/25)でMCPサーバー提供のスキルがベータになりました。必要なら前日までの内容として公式changelogを参照してください。</p>
+</div>
+
+<p style="font-size:.8rem;color:#777">本ページは各出典の要約であり、投資・購入の助言ではありません。</p>
+</body>
+</html>
