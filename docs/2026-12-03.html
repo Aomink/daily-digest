@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIエージェント Daily Digest 2026-12-03</title>
+<style>
+body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.7;margin:0 auto;padding:16px;max-width:640px;color:#222;background:#fff}
+h1{font-size:1.4rem}h2{font-size:1.1rem;margin:0 0 .5em}
+article,.note{border:1px solid #ddd;border-radius:8px;padding:12px 14px;margin:16px 0}
+h3{font-size:.95rem;margin:.8em 0 .1em;color:#555}p{margin:.2em 0}
+a{color:#0b5fff;word-break:break-all}.tag{font-size:.8rem;color:#b00}
+@media(prefers-color-scheme:dark){body{background:#111;color:#eee}article,.note{border-color:#444}h3{color:#aaa}a{color:#7aa7ff}.tag{color:#ff8a8a}}
+</style>
+</head>
+<body>
+<p><a href="index.html">← 一覧へ</a></p>
+<h1>AIエージェント Daily Digest<br>2026-12-03</h1>
+<p>対象: 2026-12-02〜03(JST朝9時時点)の約24時間。公式ページの記載は日付単位のため、<strong>24時間以内と確認できた項目はありませんでした</strong>。直近(12/1付)の2件を参考として載せます。タイムゾーンの関係で対象期間に入るかは未確認です。</p>
+
+<article>
+<h2>参考1. Claude Managed Agents が Amazon Bedrock でベータ提供(12/1付)</h2>
+<h3>何が起きたか</h3>
+<p>Claude Managed Agents が Amazon Bedrock 上でベータになった。運用と課金はAWSが行い、アクセス制御はAWS IAMで行う。</p>
+<h3>なぜ役立つか</h3>
+<p>AWS中心の組織は、既存のIAMや請求の枠組みのままマネージドなエージェント実行環境を試せる可能性がある。提供範囲や制約の詳細は未確認なので、公式ドキュメントで確認してください。</p>
+<h3>出典</h3>
+<p><a href="https://platform.claude.com/docs/en/release-notes/overview">Claude Platform release notes(公式)</a></p>
+</article>
+
+<article>
+<h2>参考2. Claude Code 2.1.334(12/1付)</h2>
+<h3>何が起きたか</h3>
+<p>/model に検索ボックス、/config に Auto-compact 項目が追加された。1Mトークン級モデルでの Auto-compact 既定値は約400Kになった。Web版では、Team/Enterprise の管理者が連携GitHubアカウントを制限でき、クラウドタスクに単発・カスタムのスケジュールを設定できるようになった。マネージドな PostToolUse フックは、ツールが書き換えを受け付けない場合にエラーを返す。</p>
+<h3>なぜ役立つか</h3>
+<p>長いセッションの圧縮タイミングが変わるため、挙動の違いに注意できる。定期実行タスクの設定も柔軟になる。フックで入力を書き換えている組織は、エラー化の影響を確認しておくとよい。</p>
+<h3>出典</h3>
+<p><a href="https://code.claude.com/docs/en/changelog">Claude Code changelog(公式)</a></p>
+</article>
+
+<div class="note">
+<h2>該当なし / 未確認の領域</h2>
+<p><strong>Claude Platform:</strong> 最新エントリは12/1付で、12/2〜3付は<strong>該当なし</strong>。</p>
+<p><strong>Claude Code:</strong> 最新は2.1.334(12/1付)で、12/2〜3付は<strong>該当なし</strong>。</p>
+<p><strong>MCP:</strong> 公式ブログの最新は11/24付で、24時間以内は<strong>該当なし</strong>。各SDKのGitHubリリースは確認していないため<strong>未確認</strong>です。</p>
+<p><strong>OpenAI:</strong> openai.com に接続できず<strong>未確認</strong>です(該当なしではありません)。</p>
+<p><strong>Google:</strong> blog.google に接続できず<strong>未確認</strong>です。</p>
+<p><strong>その他の新ツール・事例:</strong> 検索では12/3付と確認できる記事は見つからず、日付を確認できないものは掲載していません。</p>
+</div>
+
+<p style="font-size:.8rem;color:#777">本ページは各出典の要約であり、投資・購入の助言ではありません。</p>
+</body>
+</html>
