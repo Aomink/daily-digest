@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIエージェント Daily Digest 2026-12-08</title>
+<style>
+body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.7;margin:0 auto;padding:16px;max-width:640px;color:#222;background:#fff}
+h1{font-size:1.4rem}h2{font-size:1.1rem;margin:0 0 .5em}
+article,.note{border:1px solid #ddd;border-radius:8px;padding:12px 14px;margin:16px 0}
+h3{font-size:.95rem;margin:.8em 0 .1em;color:#555}p{margin:.2em 0}
+a{color:#0b5fff;word-break:break-all}.tag{font-size:.8rem;color:#b00}
+@media(prefers-color-scheme:dark){body{background:#111;color:#eee}article,.note{border-color:#444}h3{color:#aaa}a{color:#7aa7ff}.tag{color:#ff8a8a}}
+</style>
+</head>
+<body>
+<p><a href="index.html">← 一覧へ</a></p>
+<h1>AIエージェント Daily Digest<br>2026-12-08</h1>
+<p>対象: 2026-12-07〜08(JST朝時点)の約24時間。公式ページで日付を確認できたものだけを掲載し、確認できないものは「未確認」と明記しています。該当は少なめです。</p>
+
+<article>
+<h2>1. Claude Code 2.1.339(12/7)</h2>
+<h3>何が起きたか</h3>
+<p>Bedrock・Vertex・Foundry の <code>/model</code> に Haiku 5.5 が追加された。別のアカウント/組織で会話を続ける際に確認が出るようになり、Code Mode で Remote Control・<code>/background</code>・<code>/fork</code> が使える。バイナリは事前コンパイル方式に変更。セルフホストランナーで <code>--trust-workspace false</code> を使う場合、更新前に許可ルールやモデル等をホストの <code>settings.json</code> に設定しておく必要がある(破壊的変更)。</p>
+<h3>なぜ役立つか</h3>
+<p>クラウド基盤経由でClaude Codeを使う人はHaiku 5.5を選べる。セルフホストランナー運用者は、更新前に設定の移行が必要なので要チェック。</p>
+<h3>出典</h3>
+<p><a href="https://code.claude.com/docs/en/changelog">Claude Code changelog(公式)</a></p>
+</article>
+
+<article>
+<h2>2. OpenAI Agents SDK(Python)v1.0.0-alpha.5(12/7)</h2>
+<h3>何が起きたか</h3>
+<p>プレリリース版。Pydanticモデルを <code>output_type</code> に指定して型付きの最終結果を受け取れる。ガードレールが入力・ツール呼び出し・最終回答を検査し、実行中のターンを途中で誘導/停止でき、セッション履歴の圧縮や、ワーカー再起動後のツール承認再開にも対応した。サンドボックスの <code>inherit_env</code> で <code>DOCKER_HOST</code> などの環境変数を渡せる。12/4のalpha.4ではMCP接続、A2Aクライアント、OpenTelemetryトレースなどが加わっている(こちらは24時間の範囲外)。</p>
+<h3>なぜ役立つか</h3>
+<p>長時間動くエージェントの制御・安全確認・可観測性を、SDK側の機能で組めるようになる。ただしalpha版で、GitHub上の「Latest」は安定版 v0.26.2(12/1)。本番利用は安定版との差を確認してから。</p>
+<h3>出典</h3>
+<p><a href="https://github.com/openai/openai-agents-python/releases">openai-agents-python Releases(GitHub)</a></p>
+</article>
+
+<div class="note">
+<h2>該当なし / 未確認の領域</h2>
+<p><strong>OpenAI(Codex changelog・公式ブログ):</strong> developers.openai.com にこの環境から接続できず<strong>未確認</strong>です(該当なしではありません)。</p>
+<p><strong>Google(Gemini / ADK):</strong> 検索では12月分の発表は見つからず、公式ブログ自体の直接確認もできていないため<strong>未確認</strong>です。</p>
+<p><strong>MCP:</strong> 公式ブログの最新は11/24付で、24時間以内の新規投稿は<strong>該当なし</strong>。各SDKのGitHubリリースは<strong>未確認</strong>です。</p>
+<p><strong>Anthropicニュース:</strong> 12/8付の投稿が一覧上部にありましたがタイトルを取得できず<strong>未確認</strong>です。直近の確認済み投稿は12/5(暗号に関する共同声明)で、エージェント関連ではありません。</p>
+<p><strong>Claude Platform:</strong> リリースノートの最新は12/4で、24時間以内の新規項目は<strong>該当なし</strong>(12/3 Terraformプロバイダのベータ、12/1 Bedrock上のManaged Agentsベータは範囲外)。</p>
+</div>
+
+<p style="font-size:.8rem;color:#777">本ページは各出典の要約であり、投資・購入の助言ではありません。</p>
+</body>
+</html>
