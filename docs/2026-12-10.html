@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIエージェント Daily Digest 2026-12-10</title>
+<style>
+body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.7;margin:0 auto;padding:16px;max-width:640px;color:#222;background:#fff}
+h1{font-size:1.4rem}h2{font-size:1.1rem;margin:0 0 .5em}
+article,.note{border:1px solid #ddd;border-radius:8px;padding:12px 14px;margin:16px 0}
+h3{font-size:.95rem;margin:.8em 0 .1em;color:#555}p{margin:.2em 0}
+a{color:#0b5fff;word-break:break-all}.tag{font-size:.8rem;color:#b00}
+@media(prefers-color-scheme:dark){body{background:#111;color:#eee}article,.note{border-color:#444}h3{color:#aaa}a{color:#7aa7ff}.tag{color:#ff8a8a}}
+</style>
+</head>
+<body>
+<p><a href="index.html">← 一覧へ</a></p>
+<h1>AIエージェント Daily Digest<br>2026-12-10</h1>
+<p>対象: 2026-12-09〜10(JST朝時点)の約24時間。公式ページ等で日付を確認できたものだけを掲載し、確認できないものは「未確認」と明記しています。</p>
+
+<article>
+<h2>1. Claude Code 2.1.341:サンドボックスの認証情報保護などを強化</h2>
+<h3>何が起きたか</h3>
+<p>12/9付(GitHubリリース)。サンドボックス内のコマンドが、保存済みのSSH・クラウド等のログイン情報をデフォルトで読めなくなった。必要な場合は <code>sandbox.filesystem.allowRead</code> で許可する。また、モデルへのリクエストに任意のHTTPヘッダーを足す <code>customHeadersHelper</code> 設定が追加され、<code>claude -p</code> は別アカウントのセッションを続ける前に停止し、<code>--allow-account-switch</code> が必要になった。</p>
+<h3>なぜ役立つか</h3>
+<p>自動実行やCIでClaude Codeを使っている場合、認証情報へのアクセスや <code>claude -p</code> の挙動が変わるため、更新前に設定の確認が必要。短命トークンを要求するゲートウェイ経由の運用もしやすくなる。</p>
+<h3>出典</h3>
+<p><a href="https://github.com/anthropics/claude-code/releases">Claude Code releases(GitHub)</a></p>
+</article>
+
+<article>
+<h2>2. Claude API:非同期ツール(ベータ)と Managed Agents の権限制御</h2>
+<h3>何が起きたか</h3>
+<p>12/9付のリリースノート。Messages APIで、時間のかかるツール呼び出しに対し <code>status: "running"</code> の <code>tool_result</code> を先に返し、実結果を後から送れるようになった。Managed Agents では <code>async_tools</code> の有効化、カスタムツールの権限を <code>auto</code>(サーバー側チェック)か <code>always_ask</code>(自分で承認)から選ぶ設定、セルフホスト型でエージェントを一時停止する機能も追加された。</p>
+<h3>なぜ役立つか</h3>
+<p>長時間かかる外部処理(ビルド、検索、承認待ちなど)で会話を止めずに済む。ツールごとの承認方針を選べるため、エージェントに任せる範囲を調整しやすい。ベータ機能は仕様変更の可能性がある。</p>
+<h3>出典</h3>
+<p><a href="https://platform.claude.com/docs/en/release-notes/overview">Claude Platform release notes(公式)</a></p>
+</article>
+
+<article>
+<h2>3. Managed Agents:OAuth保護されたMCPサーバーへの認可(ベータ)</h2>
+<h3>何が起きたか</h3>
+<p>12/8〜9付のリリースノート。Managed Agents(セルフホスト含む)が、保存したシークレットなしに、エージェント自身としてOAuth保護のMCPサーバーを呼べる「workload authorization grants」がベータで提供された。セルフホスト型ではエージェント単位のOAuthトークンを取得できる。</p>
+<h3>なぜ役立つか</h3>
+<p>MCP接続用の長期トークンを保管・配布する運用を減らせる可能性がある。ただしベータであり、実際の設定手順や制約は公式ドキュメントで要確認(本稿では未検証)。</p>
+<h3>出典</h3>
+<p><a href="https://platform.claude.com/docs/en/release-notes/overview">Claude Platform release notes(公式)</a></p>
+</article>
+
+<article>
+<h2>4. OpenAI Agents SDK(Python):v0.27.0 安定版と v1.0.0-alpha.6</h2>
+<h3>何が起きたか</h3>
+<p>12/9付(GitHubリリース)。安定版 v0.27.0 は、MCP接続の終了順やHTTP MCPセッションのリダイレクト対応などの修正が中心。プレリリース v1.0.0-alpha.6 では、エージェントごとに別のモデルプロバイダを使える点や、Guardian有効時にMCPツール呼び出しを全件レビューする点が追加された。1回の実行あたり10回というモデル呼び出しの既定上限が撤廃されたため、必要なら <code>max_turns=10</code> を明示する。</p>
+<h3>なぜ役立つか</h3>
+<p>このSDKを使っている場合、alpha版に上げるとデフォルトの上限が無くなり、ループ時にコストが膨らむ恐れがある。MCP周りの修正は安定版で取り込める。</p>
+<h3>出典</h3>
+<p><a href="https://github.com/openai/openai-agents-python/releases">openai-agents-python releases(GitHub)</a></p>
+</article>
+
+<div class="note">
+<h2>該当なし / 未確認の領域</h2>
+<p><strong>OpenAI(公式サイト):</strong> openai.com に接続できず、公式発表は<strong>未確認</strong>です(該当なしではありません)。上記はGitHubのリリース情報のみ確認。</p>
+<p><strong>Google:</strong> blog.google に接続できず<strong>未確認</strong>です。</p>
+<p><strong>MCP:</strong> 公式ブログの最新記事は2026-11-24付で、24時間以内の新規投稿は<strong>該当なし</strong>。各SDKのGitHubリリースは<strong>未確認</strong>。</p>
+<p><strong>Anthropicニュース:</strong> 12/10付の投稿が1件あるが、タイトル・内容を取得できず<strong>未確認</strong>。それ以外の直近は12/5付で対象外。</p>
+<p><strong>Claude Code 2.1.340(12/8付):</strong> 管理者向けの <code>lockedEffortLevel</code> 追加、accept edits モードでの <code>mv</code> の承認必須化など。公開時刻が24時間の範囲内か確認できず、本文には含めていません。<a href="https://code.claude.com/docs/en/changelog">changelog</a></p>
+<p><strong>Agent SDK(Anthropic)・実務向け新ツール/事例:</strong> 十分に調査できておらず<strong>未確認</strong>です。</p>
+</div>
+
+<p style="font-size:.8rem;color:#777">本ページは各出典の要約であり、投資・購入の助言ではありません。</p>
+</body>
+</html>
