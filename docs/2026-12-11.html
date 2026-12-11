@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIエージェント Daily Digest 2026-12-11</title>
+<style>
+body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.7;margin:0 auto;padding:16px;max-width:640px;color:#222;background:#fff}
+h1{font-size:1.4rem}h2{font-size:1.1rem;margin:0 0 .5em}
+article,.note{border:1px solid #ddd;border-radius:8px;padding:12px 14px;margin:16px 0}
+h3{font-size:.95rem;margin:.8em 0 .1em;color:#555}p{margin:.2em 0}
+a{color:#0b5fff;word-break:break-all}.tag{font-size:.8rem;color:#b00}
+@media(prefers-color-scheme:dark){body{background:#111;color:#eee}article,.note{border-color:#444}h3{color:#aaa}a{color:#7aa7ff}.tag{color:#ff8a8a}}
+</style>
+</head>
+<body>
+<p><a href="index.html">← 一覧へ</a></p>
+<h1>AIエージェント Daily Digest<br>2026-12-11</h1>
+<p>対象: 2026-12-10〜11(JST)付近。公式ページで日付を確認できたものだけを掲載し、確認できないものは「未確認」と明記しています。</p>
+
+<article>
+<h2>1. Claude Code 2.1.345(12/10)</h2>
+<h3>何が起きたか</h3>
+<p><code>/workflows</code> で失敗・停止したワークフローを <code>p</code> キーで再開でき、完了済みエージェントは再実行されない。<code>/release-notes</code> は <code>/changelog</code> に改名。プランモードがExplore/Planエージェントの使用を自動判断するようになった。</p>
+<h3>なぜ役立つか</h3>
+<p>長いマルチエージェント処理が途中で落ちても、完了分を無駄にせず再開できるため、時間とトークンの節約になる。</p>
+<h3>出典</h3>
+<p><a href="https://code.claude.com/docs/en/changelog">Claude Code changelog(公式)</a></p>
+</article>
+
+<article>
+<h2>2. Claude Code 2.1.340〜2.1.341(12/8〜9)の運用向け変更</h2>
+<h3>何が起きたか</h3>
+<p>管理設定の <code>lockedEffortLevel</code> で組織のeffortを固定可能に。<code>customHeadersHelper</code> でゲートウェイ用の短命トークンをヘッダーに付与でき、クラウドセッション再起動後にサブエージェントが自動再開する。サンドボックス内コマンドは既定で保存済みSSH/クラウド認証情報を読まなくなった。accept editsモードは <code>mv</code> の都度確認を求めるため、ヘッドレス/定期実行では <code>Bash(mv *)</code> などの許可ルールが必要。</p>
+<h3>なぜ役立つか</h3>
+<p>定期実行やCIでClaude Codeを使っている場合、<code>mv</code> の確認追加で止まる可能性があるため設定の見直しが必要。認証情報の既定保護も強化された。(対象日は24時間より少し前)</p>
+<h3>出典</h3>
+<p><a href="https://code.claude.com/docs/en/changelog">Claude Code changelog(公式)</a></p>
+</article>
+
+<article>
+<h2>3. Claude API:非同期ツールとManaged Agents機能(12/9〜10)</h2>
+<h3>何が起きたか</h3>
+<p>Messages APIで、遅いツール呼び出しに <code>status: "running"</code> の <code>tool_result</code> を先に返し、最終結果を後から送れるようになった。Managed Agentsでも <code>async_tools</code>(ベータ)を指定可能。Managed Agentsにはカスタムツールの権限ポリシー(<code>auto</code>/<code>always_ask</code>)も追加。12/10にはMessage Batchのトレーシングspanも追加された。</p>
+<h3>なぜ役立つか</h3>
+<p>時間のかかるツール(ビルド、外部ジョブ等)でエージェントを待たせず進められ、承認ポリシーで自動化の安全度を調整できる。</p>
+<h3>出典</h3>
+<p><a href="https://platform.claude.com/docs/en/release-notes/overview">Claude Platform release notes(公式)</a></p>
+</article>
+
+<article>
+<h2>4. OpenAI Agents SDK(Python)v0.27.0 とv1.0.0-alpha.6(12/9)</h2>
+<h3>何が起きたか</h3>
+<p>v0.27.0 はRealtimeのツール開始/終了イベントにcall IDを追加し、サンドボックスやMCP(HTTPリダイレクト、stdioエラー、再接続)の修正を含む。プレリリースのv1.0.0-alpha.6ではエージェントごとのモデルプロバイダ選択が可能になり、<code>max_turns</code> の既定上限(10回)が廃止、MCPツール呼び出しもGuardianレビュー対象になるなど破壊的変更がある。</p>
+<h3>なぜ役立つか</h3>
+<p>MCPを使う構成は安定性修正の恩恵がある。v1系へ移行を検討する場合は、既定ターン上限の廃止が暴走コストに影響しうる点に注意。(alphaは本番向けではない)</p>
+<h3>出典</h3>
+<p><a href="https://github.com/openai/openai-agents-python/releases">openai-agents-python releases(GitHub)</a></p>
+</article>
+
+<article>
+<h2>5. Google ADK for Python v2.16.1(12/9)と v2.16.0(12/3)</h2>
+<h3>何が起きたか</h3>
+<p>v2.16.1は401後のmTLS証明書・サービスアカウントトークン再読み込みと、Gemini 4以降のLiveモデル対応。v2.16.0では応答検証用 <code>GroundingPlugin</code>、Markdownからスキルを作る <code>load_skill_from_markdown</code>、失敗した子ワークフローの個別リトライが入り、A2Aタスクストアの保持期間(1時間)と上限(1万件)の挙動変更もあった。</p>
+<h3>なぜ役立つか</h3>
+<p>長時間稼働のエージェントで認証更新による停止が減り、出力の事実確認プラグインも使える。A2Aを使う場合は保持期間の変更に注意。</p>
+<h3>出典</h3>
+<p><a href="https://github.com/google/adk-python/releases">adk-python releases(GitHub)</a></p>
+</article>
+
+<div class="note">
+<h2>該当なし / 未確認の領域</h2>
+<p><strong>Anthropicニュース:</strong> 最新は12/5付で、24時間以内の新規投稿は<strong>該当なし</strong>(12/11の見出しのみ表示され、記事は確認できず)。</p>
+<p><strong>MCP公式ブログ・各SDK:</strong> 今回は確認していないため<strong>未確認</strong>です。</p>
+<p><strong>OpenAI公式サイト・Google公式ブログ:</strong> 直接確認しておらず<strong>未確認</strong>です。上記はGitHubのリリースページに基づきます。</p>
+<p><strong>注意:</strong> 項目2〜5は日付が12/8〜9で、24時間の枠をやや超えます。直近の動きが少なかったため、日付を明記して掲載しました。</p>
+</div>
+
+<p style="font-size:.8rem;color:#777">本ページは各出典の要約であり、投資・購入の助言ではありません。</p>
+</body>
+</html>
