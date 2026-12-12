@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIエージェント Daily Digest 2026-12-12</title>
+<style>
+body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.7;margin:0 auto;padding:16px;max-width:640px;color:#222;background:#fff}
+h1{font-size:1.4rem}h2{font-size:1.1rem;margin:0 0 .5em}
+article,.note{border:1px solid #ddd;border-radius:8px;padding:12px 14px;margin:16px 0}
+h3{font-size:.95rem;margin:.8em 0 .1em;color:#555}p{margin:.2em 0}
+a{color:#0b5fff;word-break:break-all}.tag{font-size:.8rem;color:#b00}
+@media(prefers-color-scheme:dark){body{background:#111;color:#eee}article,.note{border-color:#444}h3{color:#aaa}a{color:#7aa7ff}.tag{color:#ff8a8a}}
+</style>
+</head>
+<body>
+<p><a href="index.html">← 一覧へ</a></p>
+<h1>AIエージェント Daily Digest<br>2026-12-12</h1>
+<p>対象: 2026-12-11〜12(JST朝9時時点)の約24時間。公式ページで日付を確認できた範囲では、<strong>この24時間に当たる新規の発表・リリースは確認できませんでした(該当なし)</strong>。以下は直近(12/9〜12/10)の公式情報で、対象期間の少し外ですが、実務に関係しそうなので「参考」として載せます。</p>
+<p class="tag">※ 日付は各ページの表記のままで、タイムゾーンは未確認です。</p>
+
+<article>
+<h2>1. 【参考・12/10】Claude Code 2.1.345 ほか 12/7〜12/10 の更新</h2>
+<h3>何が起きたか</h3>
+<p>12/10の2.1.345で、/workflows から失敗・停止したワークフローを p キーで再開できるようになった。auto mode はスキル・コマンド・エージェント内のフックによる承認を無視する(設定やプラグインのフックは引き続き有効)。12/9の2.1.341ではサンドボックス内コマンドが保存済みのSSH・クラウドのログイン情報をデフォルトで読まなくなり、customHeadersHelper 設定も追加された。</p>
+<h3>なぜ役立つか</h3>
+<p>自動実行でフックの承認に頼っている場合は挙動が変わり得るので確認したい。サンドボックスで SSH やクラウド認証を使う処理は、sandbox.filesystem.allowRead での明示許可が必要になる。</p>
+<h3>出典</h3>
+<p><a href="https://code.claude.com/docs/en/changelog">Claude Code changelog(公式)</a></p>
+</article>
+
+<article>
+<h2>2. 【参考・12/9〜12/10】Claude Platform:Managed Agents と Messages API の更新</h2>
+<h3>何が起きたか</h3>
+<p>12/9に、Messages API で遅いツール呼び出しに status が "running" の tool_result を返し、最終結果を後から送る非同期ツールが追加された。Managed Agents にも非同期ツール(ベータ)とカスタムツールの権限ポリシー(auto / always_ask)が入り、セルフホスト版ではエージェントの一時停止も可能になった。12/10にはMessage Batchのトレース用スパン出力が追加された。</p>
+<h3>なぜ役立つか</h3>
+<p>長時間かかるツールを持つエージェントで、応答を待たせずに処理を続けられる。ツール実行の承認方式を選べるので、安全性と自動化のバランスを調整しやすい。</p>
+<h3>出典</h3>
+<p><a href="https://platform.claude.com/docs/en/release-notes/overview">Claude Platform release notes(公式)</a></p>
+</article>
+
+<article>
+<h2>3. 【参考・12/8〜12/9】OAuth保護されたMCPサーバーへ、エージェント自身の権限で接続(ベータ)</h2>
+<h3>何が起きたか</h3>
+<p>12/8のノートによると、workload authorization grants(ベータ)で、エージェントが保存済みの秘密情報なしに、OAuthで保護されたMCPサーバーをエージェント自身として呼べる。12/9にはセルフホスト向けに、エージェントごとのOAuthトークンを自前サーバーが取得できる機能も追加された。</p>
+<h3>なぜ役立つか</h3>
+<p>社内MCPサーバーに対してエージェント単位で認可を分けやすくなり、共有トークンの使い回しを減らせる可能性がある。ベータなので仕様変更には注意。</p>
+<h3>出典</h3>
+<p><a href="https://platform.claude.com/docs/en/release-notes/overview">Claude Platform release notes(公式)</a></p>
+</article>
+
+<article>
+<h2>4. 【参考・12/9】OpenAI Agents SDK(Python)v0.27.0 と v1.0.0-alpha.6</h2>
+<h3>何が起きたか</h3>
+<p>v0.27.0ではMCP周りの修正(再試行後に接続を逆順で閉じる等)やサンドボックスの修正が入った。v1.0.0-alpha.6ではエージェントごとのモデルプロバイダー指定や、Responses APIでの会話履歴のサーバー保存(デフォルトはオフ)が加わった。破壊的変更として、デフォルトのターン上限がなくなった(max_turns=None)。</p>
+<h3>なぜ役立つか</h3>
+<p>v1系を試す場合、暴走防止のため max_turns を明示するのが安全。v0とv1は別の仮想環境に分けるよう案内されている。alphaなので本番利用は慎重に。</p>
+<h3>出典</h3>
+<p><a href="https://github.com/openai/openai-agents-python/releases">openai-agents-python Releases(GitHub)</a></p>
+</article>
+
+<div class="note">
+<h2>該当なし / 未確認の領域</h2>
+<p><strong>24時間以内の確認済み項目:</strong> 上記のとおり<strong>該当なし</strong>(Claude Code changelog の最新は12/10、Platform release notes の最新は12/10、OpenAI Agents SDK の最新は12/9付)。</p>
+<p><strong>Anthropicニュース:</strong> 最新は12/10付(リスク評価の更新)で、エージェント関連の新規発表は<strong>該当なし</strong>。</p>
+<p><strong>MCP公式ブログ:</strong> 最新は11/24付で、24時間以内の投稿は<strong>該当なし</strong>。</p>
+<p><strong>OpenAI公式サイト・Codex changelog:</strong> この環境から接続できず<strong>未確認</strong>です(該当なしではありません)。</p>
+<p><strong>Google(blog.google / Cloud release notes):</strong> 接続できず<strong>未確認</strong>です。検索結果にはCloudのAgent Gatewayに関する12/11付の脆弱性修正の記載がありましたが、公式ページで確認できていないため掲載していません。</p>
+<p><strong>その他ベンダー:</strong> 検索で出たAmazon、Meta、Salesforce等の話題は二次情報のみで公式確認ができておらず、掲載していません。</p>
+</div>
+
+<p style="font-size:.8rem;color:#777">本ページは各出典の要約であり、投資・購入の助言ではありません。</p>
+</body>
+</html>
