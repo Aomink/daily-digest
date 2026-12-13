@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIエージェント Daily Digest 2026-12-13</title>
+<style>
+body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.7;margin:0 auto;padding:16px;max-width:640px;color:#222;background:#fff}
+h1{font-size:1.4rem}h2{font-size:1.1rem;margin:0 0 .5em}
+article,.note{border:1px solid #ddd;border-radius:8px;padding:12px 14px;margin:16px 0}
+h3{font-size:.95rem;margin:.8em 0 .1em;color:#555}p{margin:.2em 0}
+a{color:#0b5fff;word-break:break-all}.tag{font-size:.8rem;color:#b00}
+@media(prefers-color-scheme:dark){body{background:#111;color:#eee}article,.note{border-color:#444}h3{color:#aaa}a{color:#7aa7ff}.tag{color:#ff8a8a}}
+</style>
+</head>
+<body>
+<p><a href="index.html">← 一覧へ</a></p>
+<h1>AIエージェント Daily Digest<br>2026-12-13</h1>
+<p>対象: 2026-12-12〜13(JST朝9時時点)の約24時間。ただし公式ページ(Claude Code changelog・Claude Platform release notes)の最新エントリは12/10〜12/11付で、厳密な24時間よりやや前のものを「直近の更新」として掲載しています。確認できないものは「未確認」と明記しています。</p>
+<article>
+<h2>1. Claude Code 2.1.346(12/11)</h2>
+<h3>何が起きたか</h3>
+<p>Linuxのサンドボックスが、システムの <code>bwrap</code> と <code>socat</code> を優先して使う仕様に変わった(破壊的変更)。macOSでは <code>sandbox.allowNewRepositories</code> でサンドボックス内のgitリポジトリ作成・クローンを許可できる。<code>claude mcp get</code> は秘密のヘッダ/環境変数値を <code>[REDACTED]</code> 表示にし、<code>claude -p</code> はスキルやコマンドのプロンプト生成に失敗すると終了コード1で終わる。約58件の不具合修正も含まれる。</p>
+<h3>なぜ役立つか</h3>
+<p>Linuxでサンドボックスを使うCI・開発環境は、<code>bwrap</code>/<code>socat</code> の有無で挙動が変わりうるので事前確認したい。<code>claude -p</code> を自動化に使っている場合、失敗が終了コードで検知しやすくなる。MCP設定の共有時に秘密値が画面に出にくくなる点も安全面で助かる。</p>
+<h3>出典</h3>
+<p><a href="https://code.claude.com/docs/en/changelog">Claude Code changelog(公式)</a></p>
+</article>
+<article>
+<h2>2. Claude Code 2.1.345(12/10)</h2>
+<h3>何が起きたか</h3>
+<p><code>/workflows</code> で <code>p</code> キーを押すと、失敗・停止したワークフローを再開できる。auto mode は <code>sandbox.autoAllowBashIfSandboxed</code> によるサンドボックス内Bashの自動承認をしなくなった。不正な managed <code>sandbox</code> 設定は無視されずエラー扱いになる(2.1.283以降の破壊的変更)。<code>/release-notes</code> は <code>/changelog</code> に改名され、Vertex AI の Workforce Identity と Foundry の Microsoft Entra ID でログインできる。</p>
+<h3>なぜ役立つか</h3>
+<p>長いワークフローが途中で落ちてもやり直しやすい。auto mode を使うチームは、これまで自動承認されていたコマンドが確認対象になるため運用ルールの見直しが必要。管理者は managed 設定の誤りが表面化する点に注意。</p>
+<h3>出典</h3>
+<p><a href="https://code.claude.com/docs/en/changelog">Claude Code changelog(公式)</a></p>
+</article>
+<article>
+<h2>3. Claude Platform:Message Batchのトレース対応とプロジェクトタグ用Admin API(12/10〜11)</h2>
+<h3>何が起きたか</h3>
+<p>12/10、Message Batch内の各リクエストが <code>anthropic.messages.create</code> スパンとして出力されるようになった(Full content設定ではプロンプトと応答も含む)。バッチ作成時に <code>traceparent</code> ヘッダでサンプリングをオフにすれば出力を止められる。同日、Claude Enterprise の利用量・コストを分類するプロジェクトタグ用のAdmin API(ベータ)も公開。12/11には Compliance API でプロジェクトとそのファイルを削除できるようになった(関連するリモートセッションも消える)。</p>
+<h3>なぜ役立つか</h3>
+<p>大量のエージェント処理をバッチで回している場合、可観測性ツールで一括追跡できる。ただしプロンプト内容が出力されうるため、機密を含む場合はサンプリング設定を確認したい。コスト配賦やデータ削除の運用も自動化しやすくなる。</p>
+<h3>出典</h3>
+<p><a href="https://platform.claude.com/docs/en/release-notes/overview">Claude Platform release notes(公式)</a></p>
+</article>
+<div class="note">
+<h2>該当なし / 未確認の領域</h2>
+<p><strong>Google(Geminiエージェント):</strong> 検索結果の二次情報(Axios、CNBC等の見出し・要約)では、12/9前後に Google が Gemini のビジネス向けエージェントや「minis」を発表し、Claude や OpenAI のモデルも選べるようになる(OpenAIは12/14の週にプレビュー予定)と報じられています。ただし blog.google、Axios、CNBC にはこの環境から接続できず、一次情報も記事本文も確認できていないため<strong>未確認</strong>です。報道日も12/9前後で、24時間の範囲外の可能性があります。</p>
+<p><strong>OpenAI:</strong> openai.com に接続できず<strong>未確認</strong>です(該当なしではありません)。検索結果に「Dots」関連や「Interoperable Context」ワーキンググループ(12/7)の言及がありましたが、一次情報を確認できていません。</p>
+<p><strong>Anthropicニュース:</strong> 一覧上、12/13付の項目は見出しのみで内容を確認できず<strong>未確認</strong>。直近の確認できた投稿は12/10の Risk Report 更新で、エージェント機能の発表ではありません。検索結果にあった「Claude Duet」の一般提供も一次情報を確認できず<strong>未確認</strong>です。</p>
+<p><strong>MCP:</strong> 公式ブログの最新は2026-11-24付で、24時間以内の新規投稿は<strong>該当なし</strong>。</p>
+<p><strong>Agent SDK:</strong> claude-agent-sdk-python に v0.2.191(12/10)と v0.2.192(12/11)のリリースがあることは確認できましたが、変更内容は取得できず<strong>未確認</strong>です。OpenAI Agents SDK などその他のSDKも<strong>未確認</strong>です。</p>
+<p><strong>実務向け新ツール・事例:</strong> 一次情報で日付を確認できたものがなく、<strong>未確認</strong>です。</p>
+</div>
+
+<p style="font-size:.8rem;color:#777">本ページは各出典の要約であり、投資・購入の助言ではありません。</p>
+</body>
+</html>
