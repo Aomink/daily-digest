@@ -16,90 +16,41 @@ a{color:#0b5fff;word-break:break-all}.tag{font-size:.8rem;color:#b00}
 <body>
 <p><a href="index.html">← 一覧へ</a></p>
 <h1>AIエージェント Daily Digest<br>2026-12-15</h1>
-<p>対象: 2026-12-14 朝9時〜12-15 朝9時(JST)の約24時間。公式ページで日付を確認できたものだけを掲載し、確認できないものは「未確認」と明記しています。</p>
-
-<h2 style="margin-top:1.5em">1. 主要AIのニュース</h2>
+<p>対象: 2026-12-14 朝9時〜12-15 朝9時(JST)。公式ページで日付を確認できたものを掲載します。日付だけが分かり時刻は確認できないものには、その旨を書いています。</p>
 
 <article>
-<h2>Claude(Anthropic)</h2>
-<h3>何が起きたか</h3>
-<p><strong>Plugins API がベータを卒業(12/14付)。</strong>ベータ用ヘッダ <code>ce-plugins-2026-09-01</code> が不要になり、代わりに有効な <code>anthropic-version</code> ヘッダが必須になった。また <code>content_scan.reason</code> の値がハイフン区切りからアンダースコア区切り(例: <code>credential_exposure</code>)に変わった。</p>
-<h3>なぜ役立つか</h3>
-<p>この値を文字列で比較しているコードは、更新前に直す必要がある。</p>
-<h3>出典</h3>
-<p><a href="https://platform.claude.com/docs/en/release-notes/overview">Claude Platform release notes(公式)</a></p>
-<p><strong>Claude Code:</strong> この24時間の公式発表なし(最新は12/11付の2.1.346)。<a href="https://code.claude.com/docs/en/changelog">changelog(公式)</a></p>
-<p><strong>未確認:</strong> Anthropicのニュース一覧に「12月15日」付の Announcements 投稿の日付表示がありましたが、タイトルと本文を取得できず、内容は<strong>未確認</strong>です。<a href="https://www.anthropic.com/news">Anthropic News(公式)</a></p>
+<h2>Google: 新しいGemini agent、Gemini Liveのagent機能を世界展開</h2>
+<p class="tag">2026-12-14 17:00 UTC(JST 12-15 02:00)公開</p>
+<p>Gemini Liveにagent機能を無料で世界展開し、新しいGemini agentを一部の国で提供開始したと説明されています。詳細は記事本文を読めておらず、RSSの概要の範囲です。</p>
+<p><a href="https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/">Google公式ブログ</a>(日付の根拠: <a href="https://blog.google/rss/">Google Blog RSS</a>)</p>
 </article>
 
 <article>
-<h2>ChatGPT と Codex(OpenAI)</h2>
-<h3>何が起きたか</h3>
-<p><strong>「Skydive」を発表(12/14付)。</strong>声や文字の指示で、画面を見ながらクリック・入力・操作を行うPC操作インターフェース。実行中に口頭で方向修正でき、Escキー2回か画面上のボタンで即停止できる。メッセージ送信や永久削除などの前には数秒の待機が入る。OpenAIは従来のChatGPTのコンピュータ操作より応答が17倍(Default)〜26倍(Fastest)速いとしている(自社評価)。</p>
-<p>提供範囲: macOS版ChatGPTデスクトップアプリで提供開始。EEA・英国・スイス以外のProユーザーと、世界のBusiness Premiumユーザーに順次。それら地域のProとWindows対応は今後。使える時間には週ごとの上限があり、プランで異なる(例: Pro 100は週5時間、Business Premiumは週5時間)。</p>
-<h3>なぜ役立つか</h3>
-<p>アプリ操作の自動化を、人が見守りつつ割り込める形で使える。対象プランと地域が限られるため、使えるかは事前に確認が必要。</p>
-<h3>出典</h3>
+<h2>OpenAI: ChatGPT macOSアプリの画面操作機能「Skydive」</h2>
+<p class="tag">2026-12-14 付(時刻は未確認。JST朝9時との前後は判定できません)</p>
+<p>音声や文字で頼むと、AIが画面を見ながらクリックや入力でアプリを操作し、その様子を見ながら中断や修正もできる機能とのことです。説明は記事ページの要約に基づきます。</p>
 <p><a href="https://openai.com/index/meet-skydive/">Meet Skydive(OpenAI公式)</a></p>
-<p><strong>Codex:</strong> 公式の新発表は確認できませんでした(GitHubに説明のないプレリリースが出ているのみ)。Codexの公式changelogには接続できず、<strong>未確認</strong>です。</p>
 </article>
 
 <article>
-<h2>Gemini(Google)</h2>
-<h3>何が起きたか</h3>
-<p><strong>新しい「Gemini agent」と Gemini Live の強化(12/14付)。</strong>Gemini agentは専用の「Agent」タブで、日常の用事から複数手順の作業までを1つの会話で任せられる。朝のブリーフィング、Gmail返信の下書き、予定の追加、価格比較などを行い、購入(米国のGoogle Pay)などは承認後に実行する。事業者への電話は米国・カナダ・豪州・ニュージーランドのみ。提供は米国・カナダ・豪州・韓国から開始し、他国は来年初めの予定。</p>
-<p>Gemini Liveは新モデル「Gemini 4 Live」で、複数の依頼を並行して処理し、通話を切ってもバックグラウンドで作業を続けて完了時に通知する。カメラや画面共有で見たものをSheetsやDocsにまとめられる。メール送信や共有ドキュメントの編集などの前には許可を求める。Android/iOSで70以上の言語、英国とEEAを除き世界で提供する。</p>
-<h3>なぜ役立つか</h3>
-<p>どちらも対象ユーザーは無料とされている(Google Messages連携のベータはGoogle AI加入者向け)。自分の国・端末で使えるかを確認するとよい。</p>
-<h3>出典</h3>
-<p><a href="https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/">Meet the new Gemini agent(Google公式)</a> / <a href="https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/">The biggest upgrade to Gemini Live yet(Google公式)</a></p>
-<p style="font-size:.85rem;color:#777">各記事には公開日の表示がなく、日付はGoogle公式ブログのRSS(12/14 17:00 UTC)で確認しました。</p>
-</article>
-
-<article>
-<h2>Grok(xAI)</h2>
-<p><strong>未確認。</strong>xAI公式のニュースとリリースノートにこの環境から接続できず、24時間以内の発表の有無を確認できていません(「該当なし」ではありません)。</p>
-</article>
-
-<h2 style="margin-top:1.5em">2. AIエージェント関連</h2>
-<p>24時間以内に日付を確認できた更新だけを載せたため、件数は3件です(上のニュースと同じ話題は除いています)。</p>
-
-<article>
-<h2>1. OpenAI Agents SDK 1.0.0-alpha.7(12/14、プレリリース)</h2>
-<h3>何が起きたか</h3>
-<p>Code Mode が保存済みのResponsesで動くようになり、実験的なTemporalアダプタに専門エージェントや並行する子エージェント、検索できるツール一覧が加わった。コマンドの再試行で再び承認を求めることがある点や、MCPの成功応答をSDKが変換前に拒否することがある点が注意事項。</p>
-<h3>なぜ役立つか</h3>
-<p>長時間・多段のエージェントを組む人には、Temporal連携の進み具合が分かる。プレリリースなので本番導入は慎重に。なおalpha.6から上限なしの動作に変わっており、必要なら <code>max_turns=10</code> を指定する。</p>
-<h3>出典</h3>
-<p><a href="https://github.com/openai/openai-agents-python/releases">openai-agents-python releases(公式GitHub)</a></p>
-</article>
-
-<article>
-<h2>2. Claude Agent SDK(TypeScript) 0.3.347(12/14)</h2>
-<h3>何が起きたか</h3>
-<p>サブエージェント向けのMCPタスクが加わり、<code>get_task_output</code> に <code>task_id</code> が付いた。破壊的変更として、<code>$</code>、括弧、コメント、代入、改行、非ASCII文字を含む読み取り専用/acceptEditsのBashコマンドは <code>canUseTool</code> に回り、<code>dontAsk</code> かコールバックなしでは拒否される。</p>
-<h3>なぜ役立つか</h3>
-<p>承認コールバックや権限設定を使っている場合、これまで通っていたコマンドが止まる可能性があるので、更新前に確認したい。</p>
-<h3>出典</h3>
-<p><a href="https://github.com/anthropics/claude-agent-sdk-typescript/releases">claude-agent-sdk-typescript releases(公式GitHub)</a></p>
-</article>
-
-<article>
-<h2>3. LangGraph checkpoint 4.4.0(12/14)</h2>
-<h3>何が起きたか</h3>
-<p>チェックポイントの保存インターフェースに会話ログ(transcript)の保存が加わり、langgraph側にも TranscriptChannel が入った。Python 3.10のサポートは終了。</p>
-<h3>なぜ役立つか</h3>
-<p>エージェントの会話履歴を状態と一緒に保存・再開しやすくなる。Python 3.10で使っている場合は更新前に確認が必要。</p>
-<h3>出典</h3>
-<p><a href="https://github.com/langchain-ai/langgraph/releases">langgraph releases(公式GitHub)</a></p>
+<h2>Anthropic: Plugins APIが正式版に</h2>
+<p class="tag">2026-12-14 付(時刻は未確認)</p>
+<p>Plugins APIがベータを終え、<code>ce-plugins-2026-09-01</code> ヘッダーが不要になりました。<code>content_scan.reason</code> の値がアンダースコア区切りになったため、この値を比較しているコードは確認が必要です。</p>
+<p><a href="https://platform.claude.com/docs/en/release-notes/overview">Claude Platform release notes(公式)</a></p>
 </article>
 
 <div class="note">
-<h2>該当なし / 未確認</h2>
-<p><strong>MCP:</strong> 公式ブログの最新は11/24付、仕様の最新リリースは2026-07-28版で、24時間以内の更新は<strong>該当なし</strong>。<a href="https://blog.modelcontextprotocol.io/">MCP Blog(公式)</a></p>
-<p><strong>Claude Agent SDK(Python):</strong> 最新は12/11付で、期間内は<strong>該当なし</strong>。</p>
-<p><strong>Google ADK:</strong> 最新は12/9付で、期間内は<strong>該当なし</strong>。</p>
-<p><strong>新ツール・事例:</strong> 検索では日付を確認できるものが見つからず、<strong>該当なし</strong>(確認できた範囲)。</p>
+<h2>期間内の発表なし(確認できた範囲)</h2>
+<p><strong>Claude Code:</strong> 最新リリースは2.1.346(2026-12-11)で、期間内は該当なし。<a href="https://code.claude.com/docs/en/changelog">Claude Code changelog(公式)</a></p>
+<p><strong>MCP:</strong> 公式ブログの最新は2026-11-24で、期間内は該当なし。<a href="https://blog.modelcontextprotocol.io/">MCP Blog(公式)</a></p>
+</div>
+
+<div class="note">
+<h2>未確認</h2>
+<p><strong>Anthropicニュース:</strong> 一覧ページに2026-12-15付の「Announcements」エントリがありましたが、タイトルと内容を取得できず<strong>未確認</strong>です。タイトル付きの最新は2026-12-10の「Updating the alignment and AI R&amp;D risk assessments from our August Risk Report」です。<a href="https://www.anthropic.com/news">Anthropic News(公式)</a></p>
+<p><strong>Google DeepMind:</strong> deepmind.google がこの環境のネットワーク許可に入っておらず取得できませんでした。<strong>未確認</strong>です。</p>
+<p><strong>OpenAI:</strong> 同日付の「Preserving human understanding in the age of superintelligence」と「Is insurance the answer?」は、エージェントとの関係を確認できておらず本編には載せていません。<a href="https://openai.com/news/">OpenAI News(公式)</a></p>
+<p><strong>Agent SDK / 各SDKのGitHubリリース:</strong> 今回も確認していないため<strong>未確認</strong>です。</p>
 </div>
 
 <p style="font-size:.8rem;color:#777">本ページは各出典の要約であり、投資・購入の助言ではありません。</p>
