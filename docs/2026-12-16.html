@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIエージェント Daily Digest 2026-12-16</title>
+<style>
+body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.7;margin:0 auto;padding:16px;max-width:640px;color:#222;background:#fff}
+h1{font-size:1.4rem}h2{font-size:1.1rem;margin:0 0 .5em}
+article,.note{border:1px solid #ddd;border-radius:8px;padding:12px 14px;margin:16px 0}
+h3{font-size:.95rem;margin:.8em 0 .1em;color:#555}p{margin:.2em 0}
+a{color:#0b5fff;word-break:break-all}.tag{font-size:.8rem;color:#b00}
+@media(prefers-color-scheme:dark){body{background:#111;color:#eee}article,.note{border-color:#444}h3{color:#aaa}a{color:#7aa7ff}.tag{color:#ff8a8a}}
+</style>
+</head>
+<body>
+<p><a href="index.html">← 一覧へ</a></p>
+<h1>AIエージェント Daily Digest<br>2026-12-16</h1>
+<p>対象: 2026-12-15 朝9時〜12-16 朝9時(JST)の約24時間。公式ページで日付を確認できたものだけを掲載し、確認できないものは「未確認」と明記しています。</p>
+
+<h2 style="margin-top:1.5em">1. 主要AIのニュース</h2>
+
+<article>
+<h2>Claude(Anthropic)</h2>
+<h3>何が起きたか</h3>
+<p><strong>不正利用の摘発報告(12/15)。</strong>モスクワの企業が偽の求人でアフリカや南米の人々をロシア軍の契約に勧誘していた件で、Claudeが顧客管理や勧誘文面の作成などの裏方作業に使われていたと公表。Anthropic、OpenAI、Meta が各自で検知してアカウントを停止し、情報を共有した。Claudeは銀行明細の偽造などは拒否したという。</p>
+<p><strong>政策提言(12/15)。</strong>先端AI企業を外部から検証する独立組織(IVO)を法律で義務づけるべきだとして、7つの原則を提案(2027年の立法が望ましいとしている)。</p>
+<h3>なぜ役立つか</h3>
+<p>製品の新機能ではなく安全・政策面の発表。利用規約や不正利用対策の運用がどう動いているかの参考になる。</p>
+<h3>出典</h3>
+<p><a href="https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia">摘発報告(Anthropic公式)</a> / <a href="https://www.anthropic.com/news/policy-principles-embedded-evaluators">政策原則(Anthropic公式)</a></p>
+<p><strong>Claude Code:</strong> この24時間の公式発表なし(確認できた最新は12/14付の2.1.347)。<a href="https://code.claude.com/docs/en/changelog">changelog(公式)</a>。Agent SDKの記載から2.1.348の存在はうかがえますが、リリース日は<strong>未確認</strong>です。</p>
+</article>
+
+<article>
+<h2>ChatGPT と Codex(OpenAI)</h2>
+<h3>何が起きたか</h3>
+<p><strong>Codex CLI 0.178.0(12/15付)。</strong>モデル未指定の新規チャットは、対象の個人・法人アカウントで GPT-6.3 Astra が既定になる。<code>/goal</code> と <code>/persistent</code> が使え、Tabで実行中のターンを誘導できる。Windowsでは実験的な <code>/agents</code> からCloudチャットを開ける。<code>/status</code> で月の利用額を表示し、上限の70%・85%で警告する。<code>codex exec --json</code> はツール呼び出しやサブエージェントの動きをより多く出力する。</p>
+<h3>なぜ役立つか</h3>
+<p>既定モデルが変わるため、挙動や利用枠への影響を事前に確認したい。</p>
+<h3>出典</h3>
+<p><a href="https://learn.chatgpt.com/docs/changelog">ChatGPT / Codex changelog(OpenAI公式)</a></p>
+<p><strong>ChatGPT:</strong> この24時間の新規発表はなし(Chat and Work統合とSkydiveは12/14付で、前日のダイジェストに掲載済み)。</p>
+<p style="font-size:.85rem;color:#777">公式changelogには時刻の記載がなく、12/15の日付で期間内と判断しています。</p>
+</article>
+
+<article>
+<h2>Gemini(Google)</h2>
+<h3>何が起きたか</h3>
+<p><strong>「Gemini Decision 2」を発表(12/15)。</strong>文章を生成するのではなく、入力(テキスト・画像・音声・動画・PDF)と固定の質問から、各選択肢の確率スコアを一度に返す判定用モデル。Googleは、Artificial Analysis Decision Index で79点で首位タイと説明している(Google側の記載)。API応答は120〜170ms。</p>
+<p>料金・提供範囲: 入力100万トークンあたり0.10ドル(Decision 1と同額)、出力は0ドル。Google AI Studioの Gemini Decisions API で一般提供、無料枠あり。企業向けGeminiでは公開プレビュー。</p>
+<h3>なぜ役立つか</h3>
+<p>分類・採点・振り分けのような処理を低コスト・低遅延で任せたい開発者向け。性能の数値は自社発表なので、自分のデータで確かめるのが安心。</p>
+<h3>出典</h3>
+<p><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/">Gemini Decision 2(Google公式)</a></p>
+<p style="font-size:.85rem;color:#777">公開日はGoogle公式ブログのRSS(12/15 21:00 UTC)で確認しました。</p>
+</article>
+
+<article>
+<h2>Grok(xAI)</h2>
+<p><strong>未確認。</strong>xAI公式のニュースとリリースノートにこの環境から接続できず(ネットワーク許可外)、24時間以内の発表の有無を確認できていません(「該当なし」ではありません)。</p>
+</article>
+
+<h2 style="margin-top:1.5em">2. AIエージェント関連</h2>
+<p>24時間以内に日付を確認できた更新だけを載せたため、件数は4件です(上のニュースと同じ話題は除いています)。</p>
+
+<article>
+<h2>1. Managed Agents: limited サンドボックスからのClaude API呼び出しを制限(12/15)</h2>
+<h3>何が起きたか</h3>
+<p>ネットワークを <code>limited</code> にしたクラウドサンドボックス内から <code>api.anthropic.com</code> を呼ぶコードのうち、他組織のキーを使う呼び出しや、エージェント・セッション・環境の作成/更新などが、400/403/404で拒否されるようになる。段階的に適用される。公式ページは、12/14より前なら多くが通るので、それまでにサンドボックス外へ移すよう案内している。</p>
+<h3>なぜ役立つか</h3>
+<p>サンドボックス内のスクリプトから別組織のキーでAPIを叩いている構成は、突然403になりうる。該当するか早めに棚卸ししたい。なお、他組織のキーを自組織のキーに差し替えるのは公式が避けるよう警告している。</p>
+<h3>出典</h3>
+<p><a href="https://platform.claude.com/docs/en/managed-agents/limited-sandbox-api-calls">Claude API restrictions in limited sandboxes(公式)</a> / <a href="https://platform.claude.com/docs/en/release-notes/overview">release notes(公式)</a></p>
+</article>
+
+<article>
+<h2>2. Claude APIのトレーシングが拡大(12/15)</h2>
+<h3>何が起きたか</h3>
+<p>APIのトレース(OpenTelemetry)が、Google Cloud上のClaudeでも使えるようになった。OpenAI互換の <code>/v1/chat/completions</code> も専用のspanを出し、APIが自分のMCPサーバーへ送るリクエスト(<code>tools/call</code> など)もMCPクライアントのspanとして記録される。</p>
+<h3>なぜ役立つか</h3>
+<p>エージェントがどのツール呼び出しで遅い・失敗するかを、既存の監視基盤で追いやすくなる。</p>
+<h3>出典</h3>
+<p><a href="https://platform.claude.com/docs/en/release-notes/overview">Claude Platform release notes(公式)</a></p>
+</article>
+
+<article>
+<h2>3. Claude Agent SDK(TypeScript) 0.3.348(12/15)</h2>
+<h3>何が起きたか</h3>
+<p>フック入力 <code>UserPromptSubmitHookInput</code> に、送信された画像・文書を示す <code>attachments</code> が追加。無人リトライ中に使用上限の待機を伝える <code>usage_limit</code> も加わった。自動モードは、<code>toolAliases</code> でBashの代わりに置いたMCPツールもBashと同様に検査する。Bedrockで <code>anthropic-user-profile-id</code> が効かない不具合も修正。</p>
+<h3>なぜ役立つか</h3>
+<p>添付ファイルをフックで検査・記録したい場合や、長時間の無人運用で上限待ちを扱いたい場合に便利。</p>
+<h3>出典</h3>
+<p><a href="https://github.com/anthropics/claude-agent-sdk-typescript/releases">claude-agent-sdk-typescript releases(公式GitHub)</a></p>
+</article>
+
+<article>
+<h2>4. Google Flow の動画制作エージェントを実験公開(12/15)</h2>
+<h3>何が起きたか</h3>
+<p>Flowのエージェントが、1つのチャット内でカット割りの計画、生成、採点、編集を行い、最大60秒の複数ショット動画を作る。ナレーション、モーショングラフィックス、BGMの同期、タイトル文字の差し替えなどの部分修正も可能。16:9・9:16・1:1に出力できる。</p>
+<p>提供範囲: 対象のGoogle AI Ultra加入者(デスクトップWeb)に早期提供。広い展開は2027年初めの予定。プレビュー中、エージェントの計画とコード実行は追加料金なしで、生成した画像・動画は通常のFlowクレジットを使う。</p>
+<h3>なぜ役立つか</h3>
+<p>やり直さず部分修正できる点は、エージェントに任せる制作ワークフローの参考になる。</p>
+<h3>出典</h3>
+<p><a href="https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/">A more helpful creative agent in Google Flow(Google公式)</a></p>
+</article>
+
+<div class="note">
+<h2>補足 / 該当なし / 未確認</h2>
+<p><strong>Terraform プロバイダ(Anthropic):</strong> 12/15に破壊的変更(一部の引数が文字列からオブジェクトに)。アップグレード前にchangelogの確認が必要。<a href="https://platform.claude.com/docs/en/release-notes/overview">release notes(公式)</a></p>
+<p><strong>OpenAI Agents SDK:</strong> 12/15〜16付のリリースは<strong>該当なし</strong>(最新は12/14付のalpha.7で前日掲載済み)。</p>
+<p><strong>MCP、Google ADK、LangGraph、新ツール・事例:</strong> 今回は個別に再確認しておらず<strong>未確認</strong>です。</p>
+</div>
+
+<p style="font-size:.8rem;color:#777">本ページは各出典の要約であり、投資・購入の助言ではありません。</p>
+</body>
+</html>
