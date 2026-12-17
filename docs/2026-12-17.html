@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIエージェント Daily Digest 2026-12-17</title>
+<style>
+body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.7;margin:0 auto;padding:16px;max-width:640px;color:#222;background:#fff}
+h1{font-size:1.4rem}h2{font-size:1.1rem;margin:0 0 .5em}
+article,.note{border:1px solid #ddd;border-radius:8px;padding:12px 14px;margin:16px 0}
+h3{font-size:.95rem;margin:.8em 0 .1em;color:#555}p{margin:.2em 0}
+a{color:#0b5fff;word-break:break-all}.tag{font-size:.8rem;color:#b00}
+@media(prefers-color-scheme:dark){body{background:#111;color:#eee}article,.note{border-color:#444}h3{color:#aaa}a{color:#7aa7ff}.tag{color:#ff8a8a}}
+</style>
+</head>
+<body>
+<p><a href="index.html">← 一覧へ</a></p>
+<h1>AIエージェント Daily Digest<br>2026-12-17</h1>
+<p>対象: 2026-12-16 朝9時〜12-17 朝9時(JST)の約24時間(UTCでは12/16 00:00〜24:00)。公式ページで日付を確認できたものだけを掲載し、確認できないものは「未確認」と明記しています。</p>
+
+<h2 style="margin-top:1.5em">1. 主要AIのニュース</h2>
+
+<article>
+<h2>Claude(Anthropic)</h2>
+<h3>何が起きたか</h3>
+<p><strong>Model Hardware Standard(MHS)をArmなどと拡張(12/16)。</strong>AIエージェントがロボットや計測機器などの物理機器を安全に操作するための仕様。Armの協力で、単体の機器から多数の機器(フリート)へ広げ、エージェントがネットワーク上の機器を見つけて操作できるようにした。センサーのチップのような低電力機器でも動く。Universal Robotsはロボットアームを、各機器の安全上限を保ったままエージェントでプログラムできるようにした。AWSはStrands AgentsにMHS対応を追加予定、Infineonは自社チップを対応させ、NXPやOracleは検討中。</p>
+<p>提供範囲: 研究プレビュー。Anthropic・Arm・HHMI Janeliaはオープンソース化を準備中で、詳細は後日とのこと。</p>
+<h3>なぜ役立つか</h3>
+<p>エージェントが実機を扱うときの安全制限の持たせ方の参考になる。現時点で一般利用はできない。</p>
+<h3>出典</h3>
+<p><a href="https://www.anthropic.com/news/model-hardware-standard-arm">Advancing the Model Hardware Standard with Arm(Anthropic公式)</a></p>
+<p><strong>Claude Code:</strong> この24時間の公式発表なし(changelogで確認できた最新は12/15付の2.1.348)。<a href="https://code.claude.com/docs/en/changelog">changelog(公式)</a></p>
+</article>
+
+<article>
+<h2>ChatGPT と Codex(OpenAI)</h2>
+<p><strong>この24時間の公式発表なし。</strong>公式changelogの最新は12/15付のCodex CLI 0.178.0で、前日のダイジェストに掲載済み。<a href="https://learn.chatgpt.com/docs/changelog">ChatGPT / Codex changelog(OpenAI公式)</a></p>
+</article>
+
+<article>
+<h2>Gemini(Google)</h2>
+<h3>何が起きたか</h3>
+<p><strong>Gemini Live 1 と Gemini Live Duplex 1(12/16)。</strong>リアルタイムの音声・映像会話モデル2つ。Live 1は70以上の言語と2,000以上の音声に対応し、複数ステップのツール呼び出し中も自然に話し続けられる。Duplex 1は見ながら・聞きながら・話しながら動く全二重型で、主に英語向け。ベンチマークの数値(Artificial Analysisで首位など)はGoogleの記載。</p>
+<p>提供範囲: Google AI StudioとGemini API(<code>gemini-live-1</code>、<code>gemini-live-duplex-1</code>)で試せる。Live 1はGeminiアプリ(モバイル)に順次展開し、非同期タスクにも対応。両モデルで暗黙のコンテキストキャッシュが使え、キャッシュ入力が95%割引。料金の具体額は記事に記載なし(未確認)。</p>
+<p><strong>Gemini Titanium(12/16)。</strong>サイバー防御向けの最先端モデル。Chromiumで未知の脆弱性140件を見つけたとGoogleは説明している(自社評価)。承認されたパートナー向けの新しい「Fairwind Beacon」枠で提供し、重要インフラ事業者、同盟国政府、認可されたレッドチームなどが対象。料金は入力100万トークンあたり6ドル、出力30ドル。CodeMenderでの提供は数週間以内、企業向けGemini経由のAPI拡大も予定。</p>
+<p><strong>Gemini Notebookに「没入型の音声解説」(ベータ、12/16)。</strong>音楽・効果音・複数の話者や言語を使った音声解説を作れる。対象の個人・Workspace・教育アカウントに数週間かけて展開(18歳以上)。</p>
+<h3>なぜ役立つか</h3>
+<p>音声エージェントを作る開発者にはLive系の新モデルとキャッシュ割引が関係する。Titaniumは一般には使えず、対象は審査を通った組織に限られる。</p>
+<h3>出典</h3>
+<p><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/">Gemini Live 1 / Live Duplex 1(Google公式)</a> / <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/">Gemini Titanium(Google公式)</a> / <a href="https://blog.google/innovation-and-ai/products/gemini-notebook/immersive-audio-overviews-gemini-notebook/">Immersive Audio Overviews(Google公式)</a></p>
+</article>
+
+<article>
+<h2>Grok(xAI)</h2>
+<p><strong>未確認。</strong>xAI公式のニュースとリリースノートにこの環境から接続できず(ネットワーク許可外)、24時間以内の発表の有無を確認できていません(「該当なし」ではありません)。</p>
+</article>
+
+<h2 style="margin-top:1.5em">2. AIエージェント関連</h2>
+<p>24時間以内に日付を確認できた更新だけを載せたため、件数は3件です(上のニュースと同じ話題は除いています)。</p>
+
+<article>
+<h2>1. Claude APIのOpenTelemetry出力がベータ終了、トレースも拡大(12/16)</h2>
+<h3>何が起きたか</h3>
+<p>テレメトリの送信先APIで、ベータ用ヘッダー(<code>telemetry-destinations-2026-08-11</code>)が不要になった。advisorツールの呼び出しごとにspanが付き、Managed Agentsの圧縮(compaction)ではモデルとトークン使用量が、圧縮のspanではなくモデルリクエストのspanに記録される。圧縮のspanから値を読むクエリは直す必要がある。Compliance APIのActivity Feedは、送信先URLのスキーム・ホスト・ポートだけを記録するように変わった。</p>
+<h3>なぜ役立つか</h3>
+<p>エージェントの遅延やコストを既存の監視基盤で追う場合、ヘッダーの削除とクエリの修正が必要になる。</p>
+<h3>出典</h3>
+<p><a href="https://platform.claude.com/docs/en/release-notes/overview">Claude Platform release notes(公式)</a></p>
+</article>
+
+<article>
+<h2>2. Anthropic Rust SDK が公開ベータに(12/16)</h2>
+<h3>何が起きたか</h3>
+<p><code>cargo add anthropic</code> で入れられる。型付きのリクエスト/レスポンス、ストリーミング、構造化出力、リトライ、ページネーション、OpenTelemetryのトレースに対応。認証はAPIキー、Workload Identity Federation、<code>ant</code> CLIのプロファイルから選べる。Bedrock、Google Cloud上のClaude、Foundryでも使える。1.0までは、マイナーリリースでも破壊的変更がありうる。</p>
+<h3>なぜ役立つか</h3>
+<p>Rustでエージェントやツールを書く人が公式SDKを使える。ベータなのでバージョン固定が無難。</p>
+<h3>出典</h3>
+<p><a href="https://platform.claude.com/docs/en/release-notes/overview">Claude Platform release notes(公式)</a></p>
+</article>
+
+<article>
+<h2>3. 「Sign in with Claude」(ベータ)(12/16)</h2>
+<h3>何が起きたか</h3>
+<p>自作のコネクタ、アプリ、Webサイトで、ユーザーがClaudeアカウントでサインアップ/サインインできる。Claude Consoleではアクセス申請なしでサインイン用アプリを作成でき、テストユーザー10人まで試した後、審査に出して公開する流れ。</p>
+<h3>なぜ役立つか</h3>
+<p>Claude連携のツールで、独自のログイン機構を作らずに済む可能性がある。ベータなので仕様変更に注意。</p>
+<h3>出典</h3>
+<p><a href="https://platform.claude.com/docs/en/release-notes/overview">Claude Platform release notes(公式)</a></p>
+</article>
+
+<div class="note">
+<h2>補足 / 該当なし / 未確認</h2>
+<p><strong>OpenAI Agents SDK:</strong> 12/16付のリリースは<strong>該当なし</strong>(最新は12/14付のalpha.7で掲載済み)。</p>
+<p><strong>MCP仕様:</strong> 12/16付のリリースは<strong>該当なし</strong>(最新は2026-07-28版)。</p>
+<p><strong>Claude Agent SDK(Python):</strong> 12/16付で0.2.196〜0.2.198が出ているが、公式ページに変更内容の記載がなく<strong>内容は未確認</strong>です。</p>
+<p><strong>Google ADK、LangGraph、新ツール・事例:</strong> 今回は個別に再確認しておらず<strong>未確認</strong>です。</p>
+</div>
+
+<p style="font-size:.8rem;color:#777">本ページは各出典の要約であり、投資・購入の助言ではありません。</p>
+</body>
+</html>
