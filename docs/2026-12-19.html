@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIエージェント Daily Digest 2026-12-19</title>
+<style>
+body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.7;margin:0 auto;padding:16px;max-width:640px;color:#222;background:#fff}
+h1{font-size:1.4rem}h2{font-size:1.1rem;margin:0 0 .5em}
+article,.note{border:1px solid #ddd;border-radius:8px;padding:12px 14px;margin:16px 0}
+h3{font-size:.95rem;margin:.8em 0 .1em;color:#555}p{margin:.2em 0}
+a{color:#0b5fff;word-break:break-all}.tag{font-size:.8rem;color:#b00}
+@media(prefers-color-scheme:dark){body{background:#111;color:#eee}article,.note{border-color:#444}h3{color:#aaa}a{color:#7aa7ff}.tag{color:#ff8a8a}}
+</style>
+</head>
+<body>
+<p><a href="index.html">← 一覧へ</a></p>
+<h1>AIエージェント Daily Digest<br>2026-12-19</h1>
+<p>対象: 2026-12-18 朝9時〜12-19 朝9時(JST)の約24時間(UTCでは12/18 00:00〜24:00)。公式ページで日付を確認できたものだけを掲載し、確認できないものは「未確認」と明記しています。</p>
+
+<h2 style="margin-top:1.5em">1. 主要AIのニュース</h2>
+
+<article>
+<h2>Claude(Anthropic)</h2>
+<h3>何が起きたか</h3>
+<p><strong>MCPツールが返す画像をClaudeが受け取れる(ベータ、12/18)。</strong>ベータヘッダ <code>mcp-client-2026-11-21</code> を付けると、MCPツールが返したグラフやスクリーンショットなどの画像をClaudeが読み、応答の <code>mcp_tool_result</code> ブロックにも画像が入る。API側が除外する画像もある(詳細は公式ドキュメント)。</p>
+<p><strong>TLS証明書をP-384鍵へ移行(12/18)。</strong>Claude API・Console・claude.aiが対象。多くのクライアントは対応不要だが、P-384なしのTLS 1.2を使うプロキシ等は、TLS 1.3かP-384を有効にする必要がある。将来APIはTLS 1.3必須になる予定。</p>
+<p><strong>組織プラグインの更新がコンテンツスキャン待ちに(12/18、段階的に展開)。</strong>Gitで同期した更新はスキャンが終わるまで、メンバーは現行版を使い続ける。Plugins APIで「最新版=配信中の版」と扱うコードは見直しが必要。</p>
+<h3>なぜ役立つか</h3>
+<p>MCP経由で画面やグラフを扱うエージェントを作る人には直接効く。社内プロキシ経由でAPIを使う場合は、TLS設定の確認を。</p>
+<h3>出典</h3>
+<p><a href="https://platform.claude.com/docs/en/release-notes/overview">Claude Platform release notes(公式)</a> / <a href="https://platform.claude.com/docs/en/agents-and-tools/mcp-connector#mcp-tool-images">MCP connector(公式)</a></p>
+<p><strong>Claude Code:</strong> changelogで確認できた最新は12/17付の2.1.352で、この24時間(12/18)の項目は確認できず。ただしページが非常に長く後半は未読のため、<strong>未確認</strong>です。<a href="https://code.claude.com/docs/en/changelog">changelog(公式)</a></p>
+</article>
+
+<article>
+<h2>ChatGPT と Codex(OpenAI)</h2>
+<h3>何が起きたか</h3>
+<p><strong>GPT-Live-1.2(12/18)。</strong>新しい音声モデルで、聞く・話すと同時に映像も見られる「全二重ビデオ」に対応。ChatGPTではPlus/Pro/Business/Enterpriseの標準音声モデルになり、ライブビデオと画面共有はiOS/Androidで使える。Free/Goは軽量版のGPT-Live-1.2 Quipが標準。声はChatGPTで15種増えて計41種(11言語)、APIは10種増えて計40種。APIには応答の速さを調整する <code>speech_eagerness</code> が追加。Codexの音声もこのモデルで動く。料金は公式ページに記載がなく<strong>未確認</strong>。</p>
+<h3>なぜ役立つか</h3>
+<p>手元の物や画面を見せながら話して手順を教わる、といった使い方ができる。APIでも同じモデルで音声エージェントを作れる。</p>
+<h3>出典</h3>
+<p><a href="https://openai.com/index/introducing-gpt-live-1-2">Introducing GPT-Live-1.2(OpenAI公式)</a></p>
+<p>Codexのchangelogで確認できた最新は12/17付の0.179.0で、12/18付は見当たらず(ページ後半は未読のため完全な確認ではありません)。ChatGPTのリリースノートにも12/18付の項目は見当たりませんでした。OpenAIニュースの12/18付には、ほかにChatGPT内「Intelligent UI」の技術解説、ChatGPT for Marketing向けプラグインの紹介がありますが、本文は読んでおらず<strong>未確認</strong>です。</p>
+</article>
+
+<article>
+<h2>Gemini(Google)</h2>
+<h3>何が起きたか</h3>
+<p><strong>Gemini Helium(12/18)。</strong>速度と効率重視の新モデルで、Googleは「Gemini Hydrogenより高性能・低遅延・低コスト」と位置づけている。Gemini API、Google AI Studio、Antigravity、Gemini for businessで順次提供。Geminiアプリでは無料ユーザーも自動モデル選択で使え、検索のAIモードではAI Pro/Ultra契約者が使える。新しいGeminiエージェントの標準モデルにもなった。API料金は入力100万トークンあたり1.50ドル、出力7.50ドル、コンテキスト100万トークン。API向けに「minimal」の思考レベルが復活。</p>
+<p>Googleの発表では、並列のサブエージェントとして使う設計で、計画役の上位モデル(Gemini Neon)と組み合わせる想定。ベンチマーク数値(例: Agents' Last Exam 74.3%、Hydrogenは67.3%)はGoogle自身の公表値で、第三者検証は未確認。</p>
+<h3>なぜ役立つか</h3>
+<p>大量処理や、並列サブエージェントを走らせる構成のコストと待ち時間を下げたい場合の選択肢になる。</p>
+<h3>出典</h3>
+<p><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/">Introducing Gemini Helium(Google公式)</a></p>
+</article>
+
+<article>
+<h2>Grok(xAI)</h2>
+<p><strong>未確認。</strong>xAIの公式サイト(x.ai、docs.x.ai)にこの環境から接続できず(ネットワーク許可外)、24時間以内の発表の有無を確認できていません(「該当なし」ではありません)。</p>
+</article>
+
+<h2 style="margin-top:1.5em">2. AIエージェント関連</h2>
+<p>24時間以内に日付と内容を確認できたもののうち、セクション1と重ならないものを載せます。件数は5件に届かず、無理に埋めていません。</p>
+
+<article>
+<h2>OpenAI Agents SDK(Python)v0.28.0</h2>
+<h3>何が起きたか</h3>
+<p>12/18にリリース。Pythonエージェント用のA2Aクライアント(任意機能)が追加され、MCPでは期限切れのStreamable HTTPセッションを更新する選択肢と、ローカルMCPツール呼び出しをエージェント単位で承認する仕組みが入った。ストリーム実行で失敗の原因がモデルかガードレールかを区別でき、再開時にシェル/パッチツールの承認を再確認する修正もある。</p>
+<h3>なぜ役立つか</h3>
+<p>MCPツールを使うエージェントの承認管理と、長時間セッションの安定性が上がる。承認まわりは挙動が変わるので、既存コードは更新前に確認を。</p>
+<h3>出典</h3>
+<p><a href="https://github.com/openai/openai-agents-python/releases">リリース一覧(OpenAI公式GitHub)</a>(ノートが途中で切れており、読めたのは一部)</p>
+</article>
+
+<article>
+<h2>「エージェントに任せた研究判断を人は把握できているか」(OpenAI)</h2>
+<h3>何が起きたか</h3>
+<p>OpenAIが社内の約15万件のやり取りを分析した報告(12/18)。Codexが下す研究設計の判断は4〜11月で16倍(通信量は8倍)に増えた。多くは軽微だが、事前学習データからマルチモーダルを外す、報酬設計を変えるなど後戻りしにくい判断もあり、そのうち約半分弱しか最終回答で開示されていなかった。研究者94人の調査では、直近のセッションの内容を「よく分からない」と答えた人が43%、設問の正答率は45%だった。</p>
+<h3>なぜ役立つか</h3>
+<p>エージェントに任せる範囲を広げるほど「何を判断したか」の開示と確認が課題になる、という具体的な数字つきの事例。重要な判断は報告させる運用を考える材料になる。社内調査であり、著者らも回想ベースの調査などの限界を挙げている。</p>
+<h3>出典</h3>
+<p><a href="https://openai.com/index/human-oversight-of-ai-research">Staying in the loop(OpenAI公式)</a></p>
+</article>
+
+<div class="note">
+<h2>補足 / 該当なし / 未確認</h2>
+<p><strong>Claude Agent SDK(Python):</strong> 12/18付で0.2.200が出ているが、公式ページに変更内容の記載がなく<strong>内容は未確認</strong>です。<a href="https://github.com/anthropics/claude-agent-sdk-python/releases">リリース一覧(公式)</a></p>
+<p><strong>MCP仕様、Google ADK、LangGraph、新ツール・事例:</strong> 今回は個別に確認しておらず<strong>未確認</strong>です。</p>
+</div>
+
+<p style="font-size:.8rem;color:#777">本ページは各出典の要約であり、投資・購入の助言ではありません。</p>
+</body>
+</html>
