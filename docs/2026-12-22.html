@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIエージェント Daily Digest 2026-12-22</title>
+<style>
+body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.7;margin:0 auto;padding:16px;max-width:640px;color:#222;background:#fff}
+h1{font-size:1.4rem}h2{font-size:1.1rem;margin:0 0 .5em}
+article,.note{border:1px solid #ddd;border-radius:8px;padding:12px 14px;margin:16px 0}
+h3{font-size:.95rem;margin:.8em 0 .1em;color:#555}p{margin:.2em 0}
+a{color:#0b5fff;word-break:break-all}.tag{font-size:.8rem;color:#b00}
+@media(prefers-color-scheme:dark){body{background:#111;color:#eee}article,.note{border-color:#444}h3{color:#aaa}a{color:#7aa7ff}.tag{color:#ff8a8a}}
+</style>
+</head>
+<body>
+<p><a href="index.html">← 一覧へ</a></p>
+<h1>AIエージェント Daily Digest<br>2026-12-22</h1>
+<p>対象: 2026-12-21 朝9時〜12-22 朝9時(JST)の約24時間(UTCでは12/21 00:00〜12/22 00:00)。公式ページで日付を確認できたものだけを掲載し、確認できないものは「未確認」と明記しています。</p>
+
+<h2 style="margin-top:1.5em">1. 主要AIのニュース</h2>
+
+<article>
+<h2>Claude(Anthropic)</h2>
+<h3>何が起きたか</h3>
+<p><strong>Claude Opus 5.6 と Sonnet 5.6 を公開(12/21)。</strong>Opus 5.6は視覚・空間認識・フロントエンド・図表や文書の読み取りなどがOpus 5.5より向上したとAnthropicは説明。Sonnet 5.6は大量処理向けで、Freeプランの標準モデルになった。API料金は100万トークンあたりOpus 5.6が入力4ドル/出力20ドル、Sonnet 5.6が入力2ドル/出力10ドルで、前世代と同じ。Opus 5.6のfast mode(最大2.5倍速、入力8ドル/出力40ドル)はGoogle Cloudで提供開始、Claude Platformは「近日」。AWS、Google Cloud、Microsoft Foundryでも使える。思考は常にオンで、オフにするとエラーになる。</p>
+<p>そのほか、年末年始の特典として対象の有料プランで利用上限が最大2倍(12/21〜1/3)。コード生成と編集に強い新アーティファクト「Claude 3D Builds」、日常業務向けの先回りエージェント「Claude Duet」の展開開始、Pro/Max/UltraのデスクトップアプリとClaude Codeでのコンピュータ操作も紹介されている。Claude Codeでは、Sonnet 5.6は既定設定でコストが約10%増え、Lowエフォートなら抑えられるとのこと。ベンチマーク値はAnthropic自身の公表値で、第三者検証は未確認。</p>
+<p><strong>開発者向けの注意(Platformリリースノート)。</strong>Sonnet 5.6の既定エフォートは medium(5.5は high)。Opus 5.5用のコードは、システムプロンプトやツール、過去メッセージを書き換える実装だと動かなくなる場合がある。</p>
+<h3>なぜ役立つか</h3>
+<p>同価格で新モデルに切り替えられる一方、思考の常時オンやエフォート既定値の変更でコストと挙動が変わる。切り替え前に、エフォートを明示して試すのが安全。</p>
+<h3>出典</h3>
+<p><a href="https://www.anthropic.com/news/claude-opus-5-6">Claude Opus 5.6 / Sonnet 5.6(Anthropic公式)</a> / <a href="https://platform.claude.com/docs/en/release-notes/overview">Claude Platform release notes(公式)</a></p>
+<p><strong>Claude Code:</strong> changelogで確認できた最新は12/18付の2.1.353で、12/21付の項目は見当たらず。ただしページが非常に長く大半は未読のため<strong>未確認</strong>です。<a href="https://code.claude.com/docs/en/changelog">changelog(公式)</a></p>
+<p>Anthropicのニュース一覧には12/21付で、Claudeの憲法の更新、アライメント手法の技術報告、AI自己改善に「速度制限」をかける試験運用の記事もありますが、本文は読んでおらず<strong>未確認</strong>です。</p>
+</article>
+
+<article>
+<h2>ChatGPT と Codex(OpenAI)</h2>
+<h3>何が起きたか</h3>
+<p><strong>OpenAI Voyager と GPT-Ada(12/21)。</strong>Voyagerは、企業や研究機関に新しいAI能力への早期アクセスを提供するプログラムで、まず少数の組織から開始。最初のモデルがGPT-Adaで、Codex、OpenAI API、パートナーのプラットフォームで使える。公式のサイエンス記事では、物理学者がGPT-Adaを使い、宇宙膨張のM理論モデルや素粒子の格子模型に関する2本のプレプリントに取り組んだと紹介している(成果の妥当性は未確認)。料金は記載なしで<strong>未確認</strong>。</p>
+<p><strong>GPT-6.2 Cyber(12/21)。</strong>脆弱性の悪用経路の発見、修正、修正の堅牢性検証を行うサイバー防御向けモデル。申請・審査制の「Daybreak」プログラム経由で、Redは選ばれた顧客(Amazon Bedrock経由を含む)にGPT-6.2 Cyberを提供し、全Red顧客に拒否の少ないGPT-6.3 Astraを提供。Blueはより広い層が拒否の少ないGPT-6 AstraとGPT-6.1 Solを試せ、より広い提供は来年の予定。暗号解読の悪用を防ぐ追加対策もある。</p>
+<h3>なぜ役立つか</h3>
+<p>最新モデルが申請制の枠組みで先に出る流れが見える。Codexで使えるGPT-Adaは、対象組織なら試す価値がある。</p>
+<h3>出典</h3>
+<p><a href="https://openai.com/index/voyager/">Introducing OpenAI Voyager(公式)</a> / <a href="https://openai.com/index/gpt-ada-physics/">GPT-Ada helps physicists(公式)</a> / <a href="https://openai.com/index/introducing-gpt-6-2-cyber/">Introducing GPT-6.2 Cyber(公式)</a></p>
+<p>Codexのchangelogで確認できた最新は12/17付の0.179.0で、以降の項目は見当たらず(ページ後半は未読のため完全な確認ではなく<strong>未確認</strong>)。ChatGPTのリリースノートは今回開けていません(<strong>未確認</strong>)。</p>
+</article>
+
+<article>
+<h2>Gemini(Google)</h2>
+<h3>何が起きたか</h3>
+<p>この24時間の公式発表: Google公式ブログのRSSで12/21付のGemini関連は、年間の使い方ヒントを集めた「70 of our most helpful tips and prompts of 2026」のみで、新モデルや新機能の発表は確認できなかった(Geminiブログの一覧ページは日付付きの記事を取得できず、RSSのみでの確認)。</p>
+<h3>出典</h3>
+<p><a href="https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/">70 of our most helpful tips and prompts of 2026(Google公式)</a></p>
+</article>
+
+<article>
+<h2>Grok(xAI)</h2>
+<p><strong>未確認。</strong>xAIの公式サイト(x.ai)にこの環境から接続できず(ネットワーク許可外)、24時間以内の発表の有無を確認できていません(「該当なし」ではありません)。</p>
+</article>
+
+<h2 style="margin-top:1.5em">2. AIエージェント関連</h2>
+<p>24時間以内に日付と内容を確認できたもののうち、セクション1と重ならないものを載せます。5件に届かず、無理に埋めていません。</p>
+
+<article>
+<h2>Claude Platform: 構造化出力の新しい停止理由</h2>
+<h3>何が起きたか</h3>
+<p>12/21のリリースノートによると、Claude 5.5より後のモデルで構造化出力や厳密なツール呼び出しを使うと、出力がスキーマに合わなかった場合に新しい停止理由 <code>schema_enforcement_failed</code> で終わることがある。SDKの更新とこの停止理由の処理が、モデル切り替え前に必要。</p>
+<h3>なぜ役立つか</h3>
+<p>ツール呼び出しを自動で回すエージェントは、想定外の停止理由で止まったり空の結果を扱ったりしやすい。再試行や代替処理を入れる材料になる。</p>
+<h3>出典</h3>
+<p><a href="https://platform.claude.com/docs/en/release-notes/overview">Claude Platform release notes(公式)</a></p>
+</article>
+
+<article>
+<h2>Claude API: 思考タイトル(ベータ)</h2>
+<h3>何が起きたか</h3>
+<p>Claude 4以降のモデルで、いま何をしているかを示す短いステータス行を取得できる。ストリーミング指定で <code>thinking.display</code> を <code>"titles"</code> にし、ベータヘッダ <code>thinking-display-titles-2026-12-01</code> を付ける。なお、新モデルでは思考の要約が推論の終了後にまとめて届くため、リアルタイム表示には別の進捗表示が必要という注記もある。</p>
+<h3>なぜ役立つか</h3>
+<p>長時間動くエージェントの画面で、完了を待たずに進捗を見せたい場合に使える。</p>
+<h3>出典</h3>
+<p><a href="https://platform.claude.com/docs/en/release-notes/overview">Claude Platform release notes(公式)</a></p>
+</article>
+
+<div class="note">
+<h2>補足 / 該当なし / 未確認</h2>
+<p><strong>Claude Agent SDK、OpenAI Agents SDK、MCP仕様、Google ADK、LangGraph、新ツール・事例:</strong> 今回は個別に確認しておらず<strong>未確認</strong>です。ページ後半を読めていない情報源もあります。</p>
+</div>
+
+<p style="font-size:.8rem;color:#777">本ページは各出典の要約であり、投資・購入の助言ではありません。</p>
+</body>
+</html>
