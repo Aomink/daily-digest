@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIエージェント Daily Digest 2026-12-23</title>
+<style>
+body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.7;margin:0 auto;padding:16px;max-width:640px;color:#222;background:#fff}
+h1{font-size:1.4rem}h2{font-size:1.1rem;margin:0 0 .5em}
+article,.note{border:1px solid #ddd;border-radius:8px;padding:12px 14px;margin:16px 0}
+h3{font-size:.95rem;margin:.8em 0 .1em;color:#555}p{margin:.2em 0}
+a{color:#0b5fff;word-break:break-all}.tag{font-size:.8rem;color:#b00}
+@media(prefers-color-scheme:dark){body{background:#111;color:#eee}article,.note{border-color:#444}h3{color:#aaa}a{color:#7aa7ff}.tag{color:#ff8a8a}}
+</style>
+</head>
+<body>
+<p><a href="index.html">← 一覧へ</a></p>
+<h1>AIエージェント Daily Digest<br>2026-12-23</h1>
+<p>対象: 2026-12-22 朝9時〜12-23 朝9時(JST)の約24時間(UTCでは12/22 00:00〜12/23 00:00)。公式ページで日付を確認できたものだけを掲載し、確認できないものは「未確認」と明記しています。</p>
+
+<h2 style="margin-top:1.5em">1. 主要AIのニュース</h2>
+
+<article>
+<h2>Claude(Anthropic)</h2>
+<h3>何が起きたか</h3>
+<p><strong>Claude Code 2.1.355(12/22)。</strong>changelogには「バグ修正と信頼性の改善」とだけあり、詳細は記載なし。前日の2.1.354でOpus 5.6/Sonnet 5.6が既定モデルになっている(昨日のダイジェスト参照)。</p>
+<p>Anthropicのニュース一覧には12/22付で「Announcements」の項目が1件ありますが、タイトルを取得できず<strong>未確認</strong>です。Claude Platform側の12/22の更新はセクション2に書きました。</p>
+<h3>出典</h3>
+<p><a href="https://code.claude.com/docs/en/changelog">Claude Code changelog(公式)</a> / <a href="https://www.anthropic.com/news">Anthropic News(公式)</a></p>
+</article>
+
+<article>
+<h2>ChatGPT と Codex(OpenAI)</h2>
+<h3>何が起きたか</h3>
+<p><strong>ChatGPT for Financial Services の更新(12/22)。</strong>GPT-6.3 Astraを土台に、金融文書向けの検索インデックス、条件に合う企業を絞り込む「Company Screeners」、決算説明会の書き起こしと録音の連動、Excel/Word/PowerPointアドインでの履歴・メモリ共有、新しいデータ提供元との連携などを追加したと説明している。権限管理や部門間の情報遮断、データ所在地の選択も備え、顧客データは既定で学習に使わないという。提供は金融機関向けで、ChatGPT Enterprise顧客は担当窓口経由で申請。料金は記載なし(<strong>未確認</strong>)。性能や費用削減の数字はOpenAI自身の評価で、第三者検証は未確認。</p>
+<h3>なぜ役立つか</h3>
+<p>汎用チャットを、業界の文書・データ・権限管理に合わせて組み込む流れの具体例。他業種で業務向けAIを導入する際の機能の見本になる。</p>
+<h3>出典</h3>
+<p><a href="https://openai.com/index/chatgpt-financial-services-updates/">ChatGPT for Financial Services(公式)</a></p>
+<p>同日のOpenAIニュースには「安全性ケースの更新」「カナダ事務所の開設」もありますが、本文は読んでおらず<strong>未確認</strong>です。Codexのchangelogで確認できた最新は12/17付の0.179.0で、12/22以降の項目は見当たらず(ページ後半は未読のため<strong>未確認</strong>)。ChatGPTのリリースノートも同様に未確認です。<a href="https://learn.chatgpt.com/docs/changelog">changelog(公式)</a></p>
+</article>
+
+<article>
+<h2>Gemini(Google)</h2>
+<p><strong>この24時間の公式発表なし。</strong>GoogleのGeminiアプリ公式ブログのフィードで最新は12/14付(新しいGeminiエージェントとGemini Liveの刷新)で、12/22付の項目はなかった。</p>
+<p><a href="https://blog.google/innovation-and-ai/products/gemini-app/">Gemini app(Google公式ブログ)</a></p>
+</article>
+
+<article>
+<h2>Grok(xAI)</h2>
+<p><strong>未確認。</strong>xAIの公式サイト(x.ai、docs.x.ai)にこの環境から接続できず(ネットワーク許可外)、24時間以内の発表の有無を確認できていません(「該当なし」ではありません)。</p>
+</article>
+
+<h2 style="margin-top:1.5em">2. AIエージェント関連</h2>
+<p>24時間以内に日付と内容を確認できたもののうち、セクション1と重ならないものを載せます。5件に届かず、無理に埋めていません。</p>
+
+<article>
+<h2>Claude Platform: 途中で止まった応答を再開できる「Resumable Messages」(ベータ)</h2>
+<h3>何が起きたか</h3>
+<p>12/22のリリースノートによると、応答が <code>max_tokens</code>、サーバーのタイムアウト、<code>pause_turn</code> で止まったとき、再開用トークンが返る場合がある。クライアントが完全なブロックとトークンを送り返すと、止まった続きから生成が再開される。ベータヘッダ <code>resumption-2026-10-08</code> が必要。</p>
+<h3>なぜ役立つか</h3>
+<p>長時間動くエージェントで、途中切れのたびに最初からやり直すコストを減らせる可能性がある。</p>
+<h3>出典</h3>
+<p><a href="https://platform.claude.com/docs/en/release-notes/overview">Claude Platform release notes(公式)</a></p>
+</article>
+
+<article>
+<h2>Claude Tag API: 認証情報とドメインの管理(ベータ)</h2>
+<h3>何が起きたか</h3>
+<p>12/22のリリースノートによると、Enterprise組織向けに、Claude Tag Bundleのサービス認証情報と、許可・ブロックするドメインをAPIで管理できるようになった。ベータヘッダ <code>experimental-claude-tag-2026-10-21</code> と、<code>write:claude_tag</code> スコープ付きの既存のEnterprise Admin APIキーが必要。</p>
+<h3>なぜ役立つか</h3>
+<p>エージェントがつながる先と使う鍵をコードで一括管理でき、組織内での統制や設定の再現がしやすくなる。</p>
+<h3>出典</h3>
+<p><a href="https://platform.claude.com/docs/en/release-notes/overview">Claude Platform release notes(公式)</a></p>
+</article>
+
+<article>
+<h2>Claude Enterprise: 使用量・コストAPIの値が null になる場合</h2>
+<h3>何が起きたか</h3>
+<p>12/22のリリースノートによると、Usage and Cost Analytics APIとEnterprise Analytics APIで、2026年11月1日(UTC)以降のデータの <code>model</code>、<code>product</code>、<code>context_window</code> が <code>null</code> になりうる。一部の費用が月の途中で計上されるようになり、11・12月の合計が保存済みレポートより増える場合がある。両月を再取得して置き換えるよう案内している。</p>
+<h3>なぜ役立つか</h3>
+<p>利用料の集計やダッシュボードを自作している場合、<code>null</code> を想定していないと集計が壊れる。早めの確認が必要。</p>
+<h3>出典</h3>
+<p><a href="https://platform.claude.com/docs/en/release-notes/overview">Claude Platform release notes(公式)</a></p>
+</article>
+
+<div class="note">
+<h2>補足 / 該当なし / 未確認</h2>
+<p><strong>MCP仕様(サイトに接続できず)、Claude Agent SDK、OpenAI Agents SDK、Google ADK、新ツール・事例:</strong> 今回は個別に確認しておらず<strong>未確認</strong>です。Platformリリースノートはページ後半を読めていません。</p>
+</div>
+
+<p style="font-size:.8rem;color:#777">本ページは各出典の要約であり、投資・購入の助言ではありません。</p>
+</body>
+</html>
